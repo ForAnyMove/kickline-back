@@ -1,0 +1,33 @@
+import cors from 'cors'
+import express from 'express'
+import { env } from './config/env.js'
+import { authRouter } from './routes/auth.routes.js'
+import { betsRouter } from './routes/bets.routes.js'
+import { contentRouter } from './routes/content.routes.js'
+
+const app = express()
+
+const allowedOrigins = env.corsOrigin
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean)
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+)
+app.use(express.json())
+
+app.get('/health', (_req, res) => {
+  res.json({ ok: true, service: 'kickline-casino-server' })
+})
+
+app.use('/api/v1/auth', authRouter)
+app.use('/api/v1/bets', betsRouter)
+app.use('/api/v1', contentRouter)
+
+app.listen(env.port, () => {
+  console.log(`Kickline server listening on http://localhost:${env.port}`)
+})
