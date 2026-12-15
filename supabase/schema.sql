@@ -33,6 +33,9 @@ create table if not exists public.sport_leagues (
   name text not null,
   country text not null,
   sport_id text not null default 'soccer',
+  odds_api_key text,
+  has_draw boolean not null default true,
+  active boolean not null default true,
   is_top boolean not null default true,
   sort_order int not null default 0
 );
@@ -43,16 +46,25 @@ create table if not exists public.sport_matches (
   home_team text not null,
   away_team text not null,
   kickoff_label text not null,
+  commence_time timestamptz,
   is_live boolean not null default false,
+  completed boolean not null default false,
+  home_score int,
+  away_score int,
   live_minute text,
   score_or_time text not null,
   odds_1 numeric(6, 2) not null,
-  odds_x numeric(6, 2) not null,
+  odds_x numeric(6, 2),
   odds_2 numeric(6, 2) not null,
+  total_line numeric(6, 2),
+  odds_over numeric(6, 2),
+  odds_under numeric(6, 2),
+  bookmaker text,
   more_markets_count int not null default 18,
   status text not null default 'highlights',
   is_featured_home boolean not null default false,
-  sort_order int not null default 0
+  sort_order int not null default 0,
+  updated_at timestamptz not null default now()
 );
 
 create table if not exists public.recommended_bets (
@@ -69,7 +81,7 @@ create table if not exists public.recommended_bet_legs (
   match_id text not null,
   pick_label text not null,
   match_label text not null,
-  outcome text not null check (outcome in ('1', 'X', '2')),
+  outcome text not null check (outcome in ('1', 'X', '2', '1X', '12', 'X2', 'Over', 'Under')),
   odds numeric(6, 2) not null,
   sort_order int not null default 0
 );
@@ -130,6 +142,8 @@ create table if not exists public.bets (
   total_odds numeric(10, 2) not null,
   stake numeric(14, 2) not null,
   possible_win numeric(14, 2) not null,
+  status text not null default 'pending' check (status in ('pending', 'won', 'lost', 'void')),
+  settled_at timestamptz,
   created_at timestamptz not null default now()
 );
 
@@ -138,8 +152,22 @@ create table if not exists public.bet_picks (
   bet_id uuid not null references public.bets(id) on delete cascade,
   match_id text not null,
   match_label text not null,
-  outcome text not null check (outcome in ('1', 'X', '2')),
+  outcome text not null check (outcome in ('1', 'X', '2', '1X', '12', 'X2', 'Over', 'Under')),
+  total_line numeric(6, 2),
   odds numeric(6, 2) not null
+);
+
+create table if not exists public.odds_sync_state (
+  id text primary key default 'singleton',
+  plan_tier text not null default 'free' check (plan_tier in ('free', '20k', '100k', '5m', '15m')),
+  last_prematch_sync_at timestamptz,
+  last_live_sync_at timestamptz,
+  credits_remaining int,
+  credits_used int,
+  synced_leagues_count int not null default 0,
+  synced_matches_count int not null default 0,
+  last_error text,
+  updated_at timestamptz not null default now()
 );
 
 -- Enable RLS on all tables (Node.js server uses secret key which bypasses RLS)
@@ -156,3 +184,10 @@ alter table public.promotions enable row level security;
 alter table public.recent_winners enable row level security;
 alter table public.bets enable row level security;
 alter table public.bet_picks enable row level security;
+alter table public.odds_sync_state enable row level security;
+
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant select on all tables in schema public to anon, authenticated;
+
+notify pgrst, 'reload schema';

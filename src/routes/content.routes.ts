@@ -1,7 +1,34 @@
 import { Router } from 'express'
+import { z } from 'zod'
+import type { OddsPlanTier } from '../config/env.js'
+import { ODDS_TIER_PRESETS } from '../config/oddsPresets.js'
 import { supabaseAdmin } from '../config/supabase.js'
+import {
+  calculateDoubleChanceOdds,
+  oddsSyncService,
+} from '../services/oddsSync.service.js'
 
 export const contentRouter = Router()
+
+function buildSyncMeta() {
+  const status = oddsSyncService.getStatus()
+  return {
+    hasApiKey: status.hasApiKey,
+    planTier: status.planTier,
+    planLabel: status.preset.label,
+    priceLabel: status.preset.priceLabel,
+    prematchIntervalMinutes: status.preset.prematchIntervalMinutes,
+    liveIntervalSeconds: status.preset.liveIntervalSeconds,
+    frontendPollMs: status.preset.frontendPollMs,
+    lastSyncedAt: status.lastPrematchSyncAt,
+    lastLiveSyncAt: status.lastLiveSyncAt,
+    creditsRemaining: status.creditsRemaining,
+    syncedLeaguesCount: status.syncedLeaguesCount,
+    syncedMatchesCount: status.syncedMatchesCount,
+    isSyncing: status.isSyncing,
+    lastError: status.lastError,
+  }
+}
 
 async function fetchHeroOffers() {
   const { data, error } = await supabaseAdmin
@@ -24,6 +51,7 @@ async function fetchHeroOffers() {
 }
 
 contentRouter.get('/home', async (_req, res) => {
+  oddsSyncService.maybeTriggerLazySync()
   try {
     const [heroOffers, matchesRes, categoriesRes, promosRes] = await Promise.all([
       fetchHeroOffers(),
@@ -48,22 +76,30 @@ contentRouter.get('/home', async (_req, res) => {
     if (categoriesRes.error) throw new Error(categoriesRes.error.message)
     if (promosRes.error) throw new Error(promosRes.error.message)
 
+    const activeFeatured = (matchesRes.data ?? []).filter(
+      (m) => m.completed !== true
+    )
+
     res.json({
       heroOffers,
-      featuredMatches: (matchesRes.data ?? []).map((m) => ({
-        id: m.id,
-        homeTeam: m.home_team,
-        awayTeam: m.away_team,
-        kickoffLabel: m.kickoff_label,
-        isLive: m.is_live,
-        liveMinute: m.live_minute ?? undefined,
-        marketLabel: '1X2, full time',
-        outcomes: [
+      featuredMatches: activeFeatured.map((m) => {
+        const hasDraw = m.odds_x !== null && m.odds_x !== undefined
+        const outcomes = [
           { outcome: '1', odds: Number(m.odds_1) },
-          { outcome: 'X', odds: Number(m.odds_x) },
+          ...(hasDraw ? [{ outcome: 'X', odds: Number(m.odds_x) }] : []),
           { outcome: '2', odds: Number(m.odds_2) },
-        ],
-      })),
+        ]
+        return {
+          id: m.id,
+          homeTeam: m.home_team,
+          awayTeam: m.away_team,
+          kickoffLabel: m.kickoff_label,
+          isLive: m.is_live,
+          liveMinute: m.live_minute ?? undefined,
+          marketLabel: hasDraw ? '1X2, full time' : 'Winner (1-2)',
+          outcomes,
+        }
+      }),
       gameCategories: (categoriesRes.data ?? []).map((c) => ({
         id: c.slug,
         title: c.title,
@@ -89,6 +125,7 @@ contentRouter.get('/home', async (_req, res) => {
         imageUrl: 'appBanner',
       },
       paymentMethods: ['Bank transfer', 'USSD', 'Debit card', 'Opay', 'Paga'],
+      syncMeta: buildSyncMeta(),
     })
   } catch (err) {
     res.status(500).json({ error: (err as Error).message })
@@ -96,6 +133,7 @@ contentRouter.get('/home', async (_req, res) => {
 })
 
 contentRouter.get('/sport', async (_req, res) => {
+  oddsSyncService.maybeTriggerLazySync()
   try {
     const [promosRes, recBetsRes, recLegsRes, catsRes, leaguesRes, matchesRes, winnersRes] =
       await Promise.all([
@@ -123,7 +161,6 @@ contentRouter.get('/sport', async (_req, res) => {
         supabaseAdmin
           .from('sport_matches')
           .select('*')
-          .eq('is_featured_home', false)
           .order('sort_order', { ascending: true }),
         supabaseAdmin
           .from('recent_winners')
@@ -143,16 +180,38 @@ contentRouter.get('/sport', async (_req, res) => {
       legsByBet.set(leg.bet_id, list)
     }
 
-    const matchesByLeague = new Map<string, typeof matchesRes.data>()
-    for (const m of matchesRes.data ?? []) {
+    const activeMatches = (matchesRes.data ?? []).filter(
+      (m) => m.completed !== true
+    )
+
+    const matchesByLeague = new Map<string, typeof activeMatches>()
+    for (const m of activeMatches) {
       const list = matchesByLeague.get(m.league_id) ?? []
       list.push(m)
       matchesByLeague.set(m.league_id, list)
     }
 
+    // Compute real live counts per sport dynamically
+    const sportByLeagueId = new Map<string, string>()
+    for (const l of leaguesRes.data ?? []) {
+      sportByLeagueId.set(l.id, l.sport_id)
+    }
+    const liveCountBySport = new Map<string, number>()
+    for (const m of activeMatches) {
+      if (!m.is_live) continue
+      const sid = sportByLeagueId.get(m.league_id)
+      if (!sid) continue
+      liveCountBySport.set(sid, (liveCountBySport.get(sid) ?? 0) + 1)
+    }
+
     const topLeagues = (leaguesRes.data ?? [])
-      .filter((l) => l.is_top)
-      .map((l) => ({ id: l.id, name: l.name, country: l.country }))
+      .filter((l) => l.is_top && (matchesByLeague.get(l.id)?.length ?? 0) > 0)
+      .map((l) => ({
+        id: l.id,
+        name: l.name,
+        country: l.country,
+        sportId: l.sport_id,
+      }))
 
     const leagues = (leaguesRes.data ?? [])
       .filter((l) => (matchesByLeague.get(l.id)?.length ?? 0) > 0)
@@ -161,20 +220,46 @@ contentRouter.get('/sport', async (_req, res) => {
         name: l.name,
         country: l.country,
         sportId: l.sport_id,
-        matches: (matchesByLeague.get(l.id) ?? []).map((m) => ({
-          id: m.id,
-          homeTeam: m.home_team,
-          awayTeam: m.away_team,
-          isLive: m.is_live,
-          scoreOrTime: m.score_or_time,
-          odds: {
-            '1': Number(m.odds_1),
-            X: Number(m.odds_x),
-            '2': Number(m.odds_2),
-          },
-          moreMarketsCount: m.more_markets_count,
-          status: m.status,
-        })),
+        matches: (matchesByLeague.get(l.id) ?? []).map((m) => {
+          const odds1 = Number(m.odds_1)
+          const oddsX =
+            m.odds_x !== null && m.odds_x !== undefined
+              ? Number(m.odds_x)
+              : null
+          const odds2 = Number(m.odds_2)
+          const doubleChance = calculateDoubleChanceOdds(odds1, oddsX, odds2)
+          const totals =
+            m.total_line !== null &&
+            m.total_line !== undefined &&
+            m.odds_over !== null &&
+            m.odds_over !== undefined &&
+            m.odds_under !== null &&
+            m.odds_under !== undefined
+              ? {
+                  line: Number(m.total_line),
+                  over: Number(m.odds_over),
+                  under: Number(m.odds_under),
+                }
+              : null
+
+          return {
+            id: m.id,
+            homeTeam: m.home_team,
+            awayTeam: m.away_team,
+            isLive: m.is_live,
+            scoreOrTime: m.score_or_time,
+            commenceTime: m.commence_time ?? undefined,
+            odds: {
+              '1': odds1,
+              X: oddsX,
+              '2': odds2,
+            },
+            doubleChance,
+            totals,
+            moreMarketsCount: m.more_markets_count,
+            status: m.status,
+          }
+        }),
       }))
 
     res.json({
@@ -206,12 +291,16 @@ contentRouter.get('/sport', async (_req, res) => {
           odds: Number(leg.odds),
         })),
       })),
-      sportCategories: (catsRes.data ?? []).map((c) => ({
-        id: c.id,
-        label: c.label,
-        icon: c.icon,
-        liveCount: c.live_count ?? undefined,
-      })),
+      sportCategories: (catsRes.data ?? []).map((c) => {
+        const computedLive = liveCountBySport.get(c.id)
+        return {
+          id: c.id,
+          label: c.label,
+          icon: c.icon,
+          liveCount:
+            computedLive && computedLive > 0 ? computedLive : undefined,
+        }
+      }),
       topLeagues,
       leagues,
       recentWinners: (winnersRes.data ?? []).map((w) => ({
@@ -220,7 +309,135 @@ contentRouter.get('/sport', async (_req, res) => {
         userMask: w.user_mask,
         betType: w.bet_type ?? '',
       })),
+      syncMeta: buildSyncMeta(),
+      tierPresets: Object.values(ODDS_TIER_PRESETS),
     })
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message })
+  }
+})
+
+contentRouter.get('/sport/sync-status', (_req, res) => {
+  res.json({
+    syncMeta: buildSyncMeta(),
+    tierPresets: Object.values(ODDS_TIER_PRESETS),
+  })
+})
+
+contentRouter.post('/sport/sync', async (_req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    res.status(403).json({ error: 'Manual sync endpoint is disabled in production' })
+    return
+  }
+  try {
+    await oddsSyncService.syncAllOdds({ force: true })
+    res.json({
+      syncMeta: buildSyncMeta(),
+      tierPresets: Object.values(ODDS_TIER_PRESETS),
+    })
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message })
+  }
+})
+
+const setTierSchema = z.object({
+  tier: z.enum(['free', '20k', '100k', '5m', '15m']),
+  syncNow: z.boolean().optional(),
+})
+
+contentRouter.post('/sport/plan-tier', async (req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    res.status(403).json({
+      error: 'Change ODDS_PLAN_TIER in server environment variables in production',
+    })
+    return
+  }
+  const parsed = setTierSchema.safeParse(req.body)
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid plan tier' })
+    return
+  }
+
+  try {
+    await oddsSyncService.setPlanTier(
+      parsed.data.tier as OddsPlanTier,
+      parsed.data.syncNow ?? false
+    )
+    res.json({
+      syncMeta: buildSyncMeta(),
+      tierPresets: Object.values(ODDS_TIER_PRESETS),
+    })
+  } catch (err) {
+    res.status(500).json({ error: (err as Error).message })
+  }
+})
+
+contentRouter.get('/sport/booking-code/:code', async (req, res) => {
+  const rawCode = String(req.params.code ?? '').trim().toUpperCase()
+  if (!rawCode) {
+    res.status(400).json({ error: 'Booking code is required' })
+    return
+  }
+
+  try {
+    // 1. Search Recommended Bets promo codes (e.g. KL1...)
+    const { data: recBet } = await supabaseAdmin
+      .from('recommended_bets')
+      .select('id, code')
+      .ilike('code', rawCode)
+      .maybeSingle()
+
+    if (recBet) {
+      const { data: legs, error: legsErr } = await supabaseAdmin
+        .from('recommended_bet_legs')
+        .select('*')
+        .eq('bet_id', recBet.id)
+        .order('sort_order', { ascending: true })
+
+      if (legsErr) throw new Error(legsErr.message)
+
+      res.json({
+        code: recBet.code,
+        picks: (legs ?? []).map((leg) => ({
+          matchId: leg.match_id,
+          matchLabel: `${leg.match_label} (${leg.pick_label})`,
+          outcome: leg.outcome,
+          odds: Number(leg.odds),
+        })),
+      })
+      return
+    }
+
+    // 2. Also allow loading any existing user ticket ID (e.g. KL-XXXXXX or KLXXXXXX)
+    const normalizedTicket = rawCode.startsWith('KL-')
+      ? rawCode
+      : rawCode.startsWith('KL') && rawCode.length === 8
+        ? `KL-${rawCode.slice(2)}`
+        : rawCode
+
+    const { data: ticket } = await supabaseAdmin
+      .from('bets')
+      .select('id, ticket_id, bet_picks(*)')
+      .ilike('ticket_id', normalizedTicket)
+      .maybeSingle()
+
+    if (ticket && ticket.bet_picks && ticket.bet_picks.length > 0) {
+      res.json({
+        code: ticket.ticket_id,
+        picks: ticket.bet_picks.map((p: Record<string, unknown>) => ({
+          matchId: String(p.match_id),
+          matchLabel: String(p.match_label),
+          outcome: String(p.outcome),
+          odds: Number(p.odds),
+          ...(p.total_line !== null && p.total_line !== undefined
+            ? { totalLine: Number(p.total_line) }
+            : {}),
+        })),
+      })
+      return
+    }
+
+    res.status(404).json({ error: `Booking code "${rawCode}" not found` })
   } catch (err) {
     res.status(500).json({ error: (err as Error).message })
   }

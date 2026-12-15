@@ -87,49 +87,60 @@ async function seed() {
   ])
 
   await upsert('sport_leagues', [
-    { id: 'liga-portugal', name: 'Liga Portugal', country: 'Portugal', sport_id: 'soccer', is_top: true, sort_order: 1 },
-    { id: 'ucl', name: 'UEFA Champions League', country: 'International Clubs', sport_id: 'soccer', is_top: true, sort_order: 2 },
-    { id: 'premier-league', name: 'Premier League', country: 'England', sport_id: 'soccer', is_top: true, sort_order: 3 },
-    { id: 'eredivisie', name: 'Eredivisie', country: 'Netherlands', sport_id: 'soccer', is_top: true, sort_order: 4 },
-    { id: 'npfl', name: 'NPFL', country: 'Nigeria', sport_id: 'soccer', is_top: true, sort_order: 5 },
-    { id: 'la-liga', name: 'La Liga', country: 'Spain', sport_id: 'soccer', is_top: false, sort_order: 6 },
-    { id: 'international', name: 'International', country: 'World', sport_id: 'soccer', is_top: false, sort_order: 7 },
+    { id: 'premier-league', name: 'Premier League', country: 'England', sport_id: 'soccer', odds_api_key: 'soccer_epl', has_draw: true, is_top: true, sort_order: 1 },
+    { id: 'ucl', name: 'UEFA Champions League', country: 'Europe', sport_id: 'soccer', odds_api_key: 'soccer_uefa_champions_league', has_draw: true, is_top: true, sort_order: 2 },
+    { id: 'la-liga', name: 'La Liga', country: 'Spain', sport_id: 'soccer', odds_api_key: 'soccer_spain_la_liga', has_draw: true, is_top: true, sort_order: 3 },
+    { id: 'liga-portugal', name: 'Liga Portugal', country: 'Portugal', sport_id: 'soccer', odds_api_key: 'soccer_portugal_primeira_liga', has_draw: true, is_top: true, sort_order: 4 },
+    { id: 'eredivisie', name: 'Eredivisie', country: 'Netherlands', sport_id: 'soccer', odds_api_key: 'soccer_netherlands_eredivisie', has_draw: true, is_top: false, sort_order: 5 },
+    { id: 'nba', name: 'NBA', country: 'USA', sport_id: 'basketball', odds_api_key: 'basketball_nba', has_draw: false, is_top: true, sort_order: 6 },
+    { id: 'atp-tour', name: 'ATP Tour', country: 'International', sport_id: 'tennis', odds_api_key: null, has_draw: false, is_top: false, sort_order: 7 },
+    { id: 'ufc-mma-main', name: 'UFC / MMA', country: 'International', sport_id: 'ufc-mma', odds_api_key: 'mma_mixed_martial_arts', has_draw: false, is_top: true, sort_order: 8 },
+    { id: 'cricket-t20', name: 'International T20', country: 'International', sport_id: 'cricket', odds_api_key: 'cricket_international_t20', has_draw: false, is_top: false, sort_order: 9 },
+    { id: 'rugby-nrl', name: 'NRL', country: 'Australia', sport_id: 'rugby', odds_api_key: 'rugbyleague_nrl', has_draw: true, is_top: false, sort_order: 10 },
+    { id: 'world-boxing', name: 'World Boxing', country: 'International', sport_id: 'boxing', odds_api_key: 'boxing_boxing', has_draw: false, is_top: false, sort_order: 11 },
+    { id: 'mlb', name: 'MLB', country: 'USA', sport_id: 'baseball', odds_api_key: 'baseball_mlb', has_draw: false, is_top: false, sort_order: 12 },
   ])
 
   await upsert('sport_matches', [
-    // Featured on Home
-    { id: 'match-arsenal-chelsea', league_id: 'premier-league', home_team: 'Arsenal', away_team: 'Chelsea', kickoff_label: 'Sat 17:30', is_live: false, live_minute: null, score_or_time: 'Sat 17:30', odds_1: 1.95, odds_x: 3.60, odds_2: 3.90, more_markets_count: 22, status: 'highlights', is_featured_home: true, sort_order: 1 },
-    { id: 'match-enyimba-rivers', league_id: 'npfl', home_team: 'Enyimba', away_team: 'Rivers United', kickoff_label: 'Sun 16:00', is_live: false, live_minute: null, score_or_time: 'Sun 16:00', odds_1: 2.10, odds_x: 3.05, odds_2: 3.40, more_markets_count: 27, status: 'upcoming', is_featured_home: true, sort_order: 2 },
-    { id: 'match-madrid-barca', league_id: 'la-liga', home_team: 'Real Madrid', away_team: 'Barcelona', kickoff_label: 'Sun 20:00', is_live: false, live_minute: null, score_or_time: 'Sun 20:00', odds_1: 2.25, odds_x: 3.50, odds_2: 3.10, more_markets_count: 25, status: 'highlights', is_featured_home: true, sort_order: 3 },
-    { id: 'match-city-liverpool', league_id: 'premier-league', home_team: 'Man City', away_team: 'Liverpool', kickoff_label: "62'", is_live: true, live_minute: "62'", score_or_time: "Live 62'", odds_1: 2.40, odds_x: 3.30, odds_2: 2.90, more_markets_count: 23, status: 'live', is_featured_home: true, sort_order: 4 },
-    { id: 'match-eagles-ghana', league_id: 'international', home_team: 'Super Eagles', away_team: 'Ghana', kickoff_label: 'Tue 19:00', is_live: false, live_minute: null, score_or_time: 'Tue 19:00', odds_1: 1.80, odds_x: 3.20, odds_2: 4.40, more_markets_count: 18, status: 'upcoming', is_featured_home: true, sort_order: 5 },
-    // Sport page matches
-    { id: 'sp-ben-spo', league_id: 'liga-portugal', home_team: 'Benfica', away_team: 'Sporting', kickoff_label: "62'", is_live: true, live_minute: "62'", score_or_time: "1–1 · Live 62'", odds_1: 2.45, odds_x: 3.10, odds_2: 2.90, more_markets_count: 18, status: 'live', is_featured_home: false, sort_order: 10 },
-    { id: 'sp-por-bra', league_id: 'liga-portugal', home_team: 'Porto', away_team: 'Braga', kickoff_label: 'Today 21:15', is_live: false, live_minute: null, score_or_time: 'Today 21:15', odds_1: 1.72, odds_x: 3.70, odds_2: 4.80, more_markets_count: 19, status: 'highlights', is_featured_home: false, sort_order: 11 },
-    { id: 'sp-int-bay', league_id: 'ucl', home_team: 'Inter', away_team: 'Bayern', kickoff_label: 'Today 20:00', is_live: false, live_minute: null, score_or_time: 'Today 20:00', odds_1: 3.10, odds_x: 3.45, odds_2: 2.25, more_markets_count: 20, status: 'highlights', is_featured_home: false, sort_order: 12 },
-    { id: 'sp-nap-psg', league_id: 'ucl', home_team: 'Napoli', away_team: 'PSG', kickoff_label: 'Today 20:00', is_live: false, live_minute: null, score_or_time: 'Today 20:00', odds_1: 3.40, odds_x: 3.60, odds_2: 2.05, more_markets_count: 21, status: 'highlights', is_featured_home: false, sort_order: 13 },
-    { id: 'sp-ars-che', league_id: 'premier-league', home_team: 'Arsenal', away_team: 'Chelsea', kickoff_label: "34'", is_live: true, live_minute: "34'", score_or_time: "0–0 · Live 34'", odds_1: 2.30, odds_x: 3.20, odds_2: 3.10, more_markets_count: 22, status: 'live', is_featured_home: false, sort_order: 14 },
-    { id: 'sp-mci-liv', league_id: 'premier-league', home_team: 'Man City', away_team: 'Liverpool', kickoff_label: 'Sat 17:30', is_live: false, live_minute: null, score_or_time: 'Sat 17:30', odds_1: 2.15, odds_x: 3.60, odds_2: 3.20, more_markets_count: 23, status: 'upcoming', is_featured_home: false, sort_order: 15 },
-    { id: 'sp-spu-new', league_id: 'premier-league', home_team: 'Spurs', away_team: 'Newcastle', kickoff_label: 'Sun 16:00', is_live: false, live_minute: null, score_or_time: 'Sun 16:00', odds_1: 2.50, odds_x: 3.40, odds_2: 2.70, more_markets_count: 24, status: 'upcoming', is_featured_home: false, sort_order: 16 },
-    { id: 'sp-aja-psv', league_id: 'eredivisie', home_team: 'Ajax', away_team: 'PSV', kickoff_label: "70'", is_live: true, live_minute: "70'", score_or_time: "2–1 · Live 70'", odds_1: 1.55, odds_x: 4.10, odds_2: 5.60, more_markets_count: 25, status: 'live', is_featured_home: false, sort_order: 17 },
-    { id: 'sp-fey-az', league_id: 'eredivisie', home_team: 'Feyenoord', away_team: 'AZ', kickoff_label: 'Sun 14:30', is_live: false, live_minute: null, score_or_time: 'Sun 14:30', odds_1: 1.90, odds_x: 3.50, odds_2: 3.80, more_markets_count: 26, status: 'upcoming', is_featured_home: false, sort_order: 18 },
-    { id: 'sp-eny-riv', league_id: 'npfl', home_team: 'Enyimba', away_team: 'Rivers United', kickoff_label: 'Sun 16:00', is_live: false, live_minute: null, score_or_time: 'Sun 16:00', odds_1: 2.10, odds_x: 3.05, odds_2: 3.40, more_markets_count: 27, status: 'upcoming', is_featured_home: false, sort_order: 19 },
-    { id: 'sp-rem-sho', league_id: 'npfl', home_team: 'Remo Stars', away_team: 'Shooting Stars', kickoff_label: 'Sun 17:00', is_live: false, live_minute: null, score_or_time: 'Sun 17:00', odds_1: 1.95, odds_x: 3.10, odds_2: 4.00, more_markets_count: 28, status: 'upcoming', is_featured_home: false, sort_order: 20 },
+    // Soccer (3-way + totals)
+    { id: 'sp-ars-che', league_id: 'premier-league', home_team: 'Arsenal', away_team: 'Chelsea', kickoff_label: 'Live', is_live: true, live_minute: '1–0 · Live', score_or_time: '1–0 · Live', odds_1: 1.95, odds_x: 3.40, odds_2: 3.90, total_line: 2.5, odds_over: 1.85, odds_under: 1.95, more_markets_count: 24, status: 'live', is_featured_home: true, sort_order: 1 },
+    { id: 'sp-mci-liv', league_id: 'premier-league', home_team: 'Man City', away_team: 'Liverpool', kickoff_label: 'Sat 17:30', is_live: false, live_minute: null, score_or_time: 'Sat 17:30', odds_1: 2.15, odds_x: 3.60, odds_2: 3.20, total_line: 2.5, odds_over: 1.72, odds_under: 2.10, more_markets_count: 26, status: 'highlights', is_featured_home: true, sort_order: 2 },
+    { id: 'sp-spu-new', league_id: 'premier-league', home_team: 'Tottenham', away_team: 'Newcastle', kickoff_label: 'Sun 16:00', is_live: false, live_minute: null, score_or_time: 'Sun 16:00', odds_1: 2.50, odds_x: 3.40, odds_2: 2.70, total_line: 3.5, odds_over: 2.20, odds_under: 1.68, more_markets_count: 24, status: 'upcoming', is_featured_home: false, sort_order: 3 },
+    { id: 'sp-int-bay', league_id: 'ucl', home_team: 'Inter Milan', away_team: 'Bayern Munich', kickoff_label: 'Today 21:00', is_live: false, live_minute: null, score_or_time: 'Today 21:00', odds_1: 3.10, odds_x: 3.45, odds_2: 2.25, total_line: 2.5, odds_over: 1.80, odds_under: 2.02, more_markets_count: 28, status: 'highlights', is_featured_home: true, sort_order: 4 },
+    { id: 'sp-nap-psg', league_id: 'ucl', home_team: 'Napoli', away_team: 'Paris Saint-Germain', kickoff_label: 'Today 21:00', is_live: false, live_minute: null, score_or_time: 'Today 21:00', odds_1: 3.40, odds_x: 3.60, odds_2: 2.05, total_line: 2.5, odds_over: 1.78, odds_under: 2.05, more_markets_count: 25, status: 'highlights', is_featured_home: false, sort_order: 5 },
+    { id: 'sp-rma-bar', league_id: 'la-liga', home_team: 'Real Madrid', away_team: 'Barcelona', kickoff_label: 'Sun 20:00', is_live: false, live_minute: null, score_or_time: 'Sun 20:00', odds_1: 2.25, odds_x: 3.50, odds_2: 3.10, total_line: 3.5, odds_over: 2.15, odds_under: 1.70, more_markets_count: 30, status: 'highlights', is_featured_home: true, sort_order: 6 },
+    { id: 'sp-ben-spo', league_id: 'liga-portugal', home_team: 'Benfica', away_team: 'Sporting CP', kickoff_label: 'Live', is_live: true, live_minute: '1–1 · Live', score_or_time: '1–1 · Live', odds_1: 2.45, odds_x: 3.10, odds_2: 2.90, total_line: 2.5, odds_over: 1.65, odds_under: 2.22, more_markets_count: 18, status: 'live', is_featured_home: true, sort_order: 7 },
+    { id: 'sp-aja-psv', league_id: 'eredivisie', home_team: 'Ajax', away_team: 'PSV Eindhoven', kickoff_label: 'Sun 14:30', is_live: false, live_minute: null, score_or_time: 'Sun 14:30', odds_1: 2.40, odds_x: 3.55, odds_2: 2.75, total_line: 3.5, odds_over: 2.05, odds_under: 1.78, more_markets_count: 22, status: 'upcoming', is_featured_home: false, sort_order: 8 },
+    // Basketball NBA (2-way + totals)
+    { id: 'sp-lal-gsw', league_id: 'nba', home_team: 'LA Lakers', away_team: 'Golden State Warriors', kickoff_label: 'Live', is_live: true, live_minute: '88–84 · Live', score_or_time: '88–84 · Live', odds_1: 1.74, odds_x: null, odds_2: 2.12, total_line: 228.5, odds_over: 1.91, odds_under: 1.91, more_markets_count: 32, status: 'live', is_featured_home: false, sort_order: 9 },
+    { id: 'sp-bos-mil', league_id: 'nba', home_team: 'Boston Celtics', away_team: 'Milwaukee Bucks', kickoff_label: 'Tomorrow 01:30', is_live: false, live_minute: null, score_or_time: 'Tomorrow 01:30', odds_1: 1.58, odds_x: null, odds_2: 2.42, total_line: 231.5, odds_over: 1.90, odds_under: 1.92, more_markets_count: 30, status: 'highlights', is_featured_home: false, sort_order: 10 },
+    // Tennis (2-way)
+    { id: 'sp-alc-sin', league_id: 'atp-tour', home_team: 'Carlos Alcaraz', away_team: 'Jannik Sinner', kickoff_label: 'Today 18:00', is_live: false, live_minute: null, score_or_time: 'Today 18:00', odds_1: 1.95, odds_x: null, odds_2: 1.87, total_line: 22.5, odds_over: 1.88, odds_under: 1.92, more_markets_count: 16, status: 'highlights', is_featured_home: false, sort_order: 11 },
+    // UFC / MMA (2-way)
+    { id: 'sp-ufc-1', league_id: 'ufc-mma-main', home_team: 'Islam Makhachev', away_team: 'Arman Tsarukyan', kickoff_label: 'Sat 23:00', is_live: false, live_minute: null, score_or_time: 'Sat 23:00', odds_1: 1.44, odds_x: null, odds_2: 2.85, total_line: 2.5, odds_over: 1.75, odds_under: 2.05, more_markets_count: 14, status: 'highlights', is_featured_home: false, sort_order: 12 },
+    // Cricket (2-way)
+    { id: 'sp-ind-aus', league_id: 'cricket-t20', home_team: 'India', away_team: 'Australia', kickoff_label: 'Tomorrow 14:30', is_live: false, live_minute: null, score_or_time: 'Tomorrow 14:30', odds_1: 1.68, odds_x: null, odds_2: 2.20, total_line: null, odds_over: null, odds_under: null, more_markets_count: 15, status: 'upcoming', is_featured_home: false, sort_order: 13 },
+    // Rugby (3-way)
+    { id: 'sp-rug-1', league_id: 'rugby-nrl', home_team: 'Penrith Panthers', away_team: 'Melbourne Storm', kickoff_label: 'Sat 11:00', is_live: false, live_minute: null, score_or_time: 'Sat 11:00', odds_1: 1.82, odds_x: 19.00, odds_2: 2.05, total_line: 42.5, odds_over: 1.90, odds_under: 1.90, more_markets_count: 18, status: 'upcoming', is_featured_home: false, sort_order: 14 },
+    // Boxing (2-way)
+    { id: 'sp-box-1', league_id: 'world-boxing', home_team: 'Oleksandr Usyk', away_team: 'Tyson Fury', kickoff_label: 'Sat 22:30', is_live: false, live_minute: null, score_or_time: 'Sat 22:30', odds_1: 1.62, odds_x: null, odds_2: 2.35, total_line: 10.5, odds_over: 1.72, odds_under: 2.10, more_markets_count: 14, status: 'highlights', is_featured_home: false, sort_order: 15 },
+    // Baseball (2-way)
+    { id: 'sp-mlb-1', league_id: 'mlb', home_team: 'LA Dodgers', away_team: 'NY Yankees', kickoff_label: 'Tomorrow 02:10', is_live: false, live_minute: null, score_or_time: 'Tomorrow 02:10', odds_1: 1.76, odds_x: null, odds_2: 2.08, total_line: 8.5, odds_over: 1.87, odds_under: 1.95, more_markets_count: 20, status: 'upcoming', is_featured_home: false, sort_order: 16 },
   ])
 
   await upsert('recommended_bets', [
-    { id: 'rec-1', total_odds: 73.83, boost_label: 'Win boost 3%', code: 'KL7840369D', sort_order: 1 },
-    { id: 'rec-2', total_odds: 35.17, boost_label: 'Win boost 3%', code: 'KL783D7C47', sort_order: 2 },
-    { id: 'rec-3', total_odds: 48.29, boost_label: 'Win boost 3%', code: 'KL784032BA', sort_order: 3 },
+    { id: 'rec-1', total_odds: 4.32, boost_label: 'Win boost 3%', code: 'KL1ARSINT', sort_order: 1 },
+    { id: 'rec-2', total_odds: 4.98, boost_label: 'Win boost 3%', code: 'KL2MCIRMA', sort_order: 2 },
+    { id: 'rec-3', total_odds: 2.83, boost_label: 'Win boost 3%', code: 'KL3NBAMMA', sort_order: 3 },
   ])
 
   await upsert('recommended_bet_legs', [
-    { id: 'leg-1-1', bet_id: 'rec-1', match_id: 'rec-ars-che', pick_label: 'Odegaard: anytime goalscorer', match_label: 'Arsenal vs Chelsea', outcome: '1', odds: 6.20, sort_order: 1 },
-    { id: 'leg-1-2', bet_id: 'rec-1', match_id: 'rec-nap-psg', pick_label: 'Osimhen: 1st goalscorer', match_label: 'Napoli vs PSG', outcome: '1', odds: 2.29, sort_order: 2 },
-    { id: 'leg-2-1', bet_id: 'rec-2', match_id: 'rec-eny-riv', pick_label: 'Home win by 1–7', match_label: 'Enyimba vs Rivers United', outcome: '1', odds: 3.95, sort_order: 1 },
-    { id: 'leg-2-2', bet_id: 'rec-2', match_id: 'rec-aja-psv', pick_label: 'Over 2.5 goals', match_label: 'Ajax vs PSV', outcome: '1', odds: 2.12, sort_order: 2 },
-    { id: 'leg-3-1', bet_id: 'rec-3', match_id: 'rec-int-bay', pick_label: 'Player 2+ shots on target', match_label: 'Inter vs Bayern', outcome: '1', odds: 3.40, sort_order: 1 },
-    { id: 'leg-3-2', bet_id: 'rec-3', match_id: 'rec-mci-liv', pick_label: 'Both teams to score', match_label: 'Man City vs Liverpool', outcome: 'X', odds: 1.90, sort_order: 2 },
+    { id: 'leg-1-1', bet_id: 'rec-1', match_id: 'sp-ars-che', pick_label: 'Arsenal to win', match_label: 'Arsenal vs Chelsea', outcome: '1', odds: 1.95, sort_order: 1 },
+    { id: 'leg-1-2', bet_id: 'rec-1', match_id: 'sp-int-bay', pick_label: 'Bayern Munich to win', match_label: 'Inter Milan vs Bayern Munich', outcome: '2', odds: 2.25, sort_order: 2 },
+    { id: 'leg-2-1', bet_id: 'rec-2', match_id: 'sp-mci-liv', pick_label: 'Man City to win', match_label: 'Man City vs Liverpool', outcome: '1', odds: 2.15, sort_order: 1 },
+    { id: 'leg-2-2', bet_id: 'rec-2', match_id: 'sp-rma-bar', pick_label: 'Real Madrid to win', match_label: 'Real Madrid vs Barcelona', outcome: '1', odds: 2.25, sort_order: 2 },
+    { id: 'leg-3-1', bet_id: 'rec-3', match_id: 'sp-lal-gsw', pick_label: 'LA Lakers to win', match_label: 'LA Lakers vs Golden State Warriors', outcome: '1', odds: 1.74, sort_order: 1 },
+    { id: 'leg-3-2', bet_id: 'rec-3', match_id: 'sp-box-1', pick_label: 'Oleksandr Usyk to win', match_label: 'Oleksandr Usyk vs Tyson Fury', outcome: '1', odds: 1.62, sort_order: 2 },
   ])
 
   // Home Game Categories + Casino + Virtuals Categories

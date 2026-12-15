@@ -2,8 +2,20 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { supabaseAdmin } from '../config/supabase.js'
 import { type AuthenticatedRequest, requireAuth } from '../middleware/auth.js'
+import { calculateDoubleChanceOdds } from '../services/oddsSync.service.js'
 
 export const betsRouter = Router()
+
+const OUTCOME_ENUM = z.enum([
+  '1',
+  'X',
+  '2',
+  '1X',
+  '12',
+  'X2',
+  'Over',
+  'Under',
+])
 
 const placeBetSchema = z.object({
   stake: z.number().positive(),
@@ -12,8 +24,9 @@ const placeBetSchema = z.object({
       z.object({
         matchId: z.string().min(1),
         matchLabel: z.string().min(1),
-        outcome: z.enum(['1', 'X', '2']),
+        outcome: OUTCOME_ENUM,
         odds: z.number().positive(),
+        totalLine: z.number().optional(),
       })
     )
     .min(1),
@@ -46,9 +59,101 @@ betsRouter.post('/', requireAuth, async (req: AuthenticatedRequest, res) => {
     return
   }
 
-  const totalOdds = Number(
-    picks.reduce((acc, p) => acc * p.odds, 1).toFixed(2)
-  )
+  // Verify referenced matches against sport_matches (prevent betting on finished matches & verify server odds)
+  const matchIds = picks.map((p) => p.matchId)
+  const { data: dbMatches } = await supabaseAdmin
+    .from('sport_matches')
+    .select('*')
+    .in('id', matchIds)
+
+  const matchById = new Map((dbMatches ?? []).map((m) => [m.id, m]))
+
+  let verifiedPicks: {
+    matchId: string
+    matchLabel: string
+    outcome: z.infer<typeof OUTCOME_ENUM>
+    odds: number
+    totalLine?: number
+    resolvedLine: number | null
+  }[]
+  let totalOdds: number
+
+  try {
+    verifiedPicks = picks.map((p) => {
+      const dbMatch = matchById.get(p.matchId)
+      if (!dbMatch) {
+        return { ...p, resolvedLine: p.totalLine ?? null }
+      }
+
+      if (dbMatch.completed === true) {
+        throw new Error(
+          `Match "${dbMatch.home_team} vs ${dbMatch.away_team}" has already finished`
+        )
+      }
+
+      let authoritativeOdds = p.odds
+      const resolvedLine: number | null =
+        p.totalLine ??
+        (dbMatch.total_line !== null && dbMatch.total_line !== undefined
+          ? Number(dbMatch.total_line)
+          : null)
+
+      const o1 = Number(dbMatch.odds_1)
+      const oX =
+        dbMatch.odds_x !== null && dbMatch.odds_x !== undefined
+          ? Number(dbMatch.odds_x)
+          : null
+      const o2 = Number(dbMatch.odds_2)
+
+      switch (p.outcome) {
+        case '1':
+          authoritativeOdds = o1
+          break
+        case 'X':
+          if (oX === null) {
+            throw new Error(
+              'Draw outcome is not available for this 2-way match'
+            )
+          }
+          authoritativeOdds = oX
+          break
+        case '2':
+          authoritativeOdds = o2
+          break
+        case '1X':
+        case '12':
+        case 'X2': {
+          const dc = calculateDoubleChanceOdds(o1, oX, o2)
+          if (dc) authoritativeOdds = dc[p.outcome]
+          break
+        }
+        case 'Over':
+          if (dbMatch.odds_over != null) {
+            authoritativeOdds = Number(dbMatch.odds_over)
+          }
+          break
+        case 'Under':
+          if (dbMatch.odds_under != null) {
+            authoritativeOdds = Number(dbMatch.odds_under)
+          }
+          break
+      }
+
+      return {
+        ...p,
+        odds: authoritativeOdds,
+        resolvedLine,
+      }
+    })
+
+    totalOdds = Number(
+      verifiedPicks.reduce((acc, p) => acc * p.odds, 1).toFixed(2)
+    )
+  } catch (err) {
+    res.status(400).json({ error: (err as Error).message })
+    return
+  }
+
   const possibleWin = Math.round(stake * totalOdds)
   const ticketId = `KL-${Math.random().toString(36).slice(2, 8).toUpperCase()}`
 
@@ -69,15 +174,30 @@ betsRouter.post('/', requireAuth, async (req: AuthenticatedRequest, res) => {
     return
   }
 
-  const { error: picksErr } = await supabaseAdmin.from('bet_picks').insert(
-    picks.map((p) => ({
+  // Insert picks (gracefully fallback if total_line column hasn't been migrated yet)
+  let { error: picksErr } = await supabaseAdmin.from('bet_picks').insert(
+    verifiedPicks.map((p) => ({
       bet_id: bet.id,
       match_id: p.matchId,
       match_label: p.matchLabel,
       outcome: p.outcome,
+      total_line: p.resolvedLine,
       odds: p.odds,
     }))
   )
+
+  if (picksErr && picksErr.message.includes('total_line')) {
+    const fallbackRes = await supabaseAdmin.from('bet_picks').insert(
+      verifiedPicks.map((p) => ({
+        bet_id: bet.id,
+        match_id: p.matchId,
+        match_label: p.matchLabel,
+        outcome: p.outcome,
+        odds: p.odds,
+      }))
+    )
+    picksErr = fallbackRes.error
+  }
 
   if (picksErr) {
     res.status(500).json({ error: picksErr.message })
@@ -104,12 +224,22 @@ betsRouter.get('/my', requireAuth, async (req: AuthenticatedRequest, res) => {
   const userId = req.user!.id
   const { data, error } = await supabaseAdmin
     .from('bets')
-    .select('id, ticket_id, total_odds, stake, possible_win, created_at, bet_picks(*)')
+    .select('id, ticket_id, total_odds, stake, possible_win, status, settled_at, created_at, bet_picks(*)')
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
 
   if (error) {
-    res.status(500).json({ error: error.message })
+    // Fallback if status/settled_at not migrated yet
+    const fallback = await supabaseAdmin
+      .from('bets')
+      .select('id, ticket_id, total_odds, stake, possible_win, created_at, bet_picks(*)')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+    if (fallback.error) {
+      res.status(500).json({ error: fallback.error.message })
+      return
+    }
+    res.json({ bets: fallback.data ?? [] })
     return
   }
 

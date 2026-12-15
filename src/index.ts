@@ -4,6 +4,7 @@ import { env } from './config/env.js'
 import { authRouter } from './routes/auth.routes.js'
 import { betsRouter } from './routes/bets.routes.js'
 import { contentRouter } from './routes/content.routes.js'
+import { oddsSyncService } from './services/oddsSync.service.js'
 
 const app = express()
 
@@ -30,4 +31,5 @@ app.use('/api/v1', contentRouter)
 
 app.listen(env.port, () => {
   console.log(`Kickline server listening on http://localhost:${env.port}`)
+  void oddsSyncService.init()
 })
