@@ -12,10 +12,28 @@ const allowedOrigins = env.corsOrigin
   .split(',')
   .map((o) => o.trim())
   .filter(Boolean)
+  .map((o) => {
+    try {
+      return new URL(o).origin.toLowerCase()
+    } catch {
+      return o.replace(/\/+$/, '').toLowerCase()
+    }
+  })
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      if (!origin) {
+        callback(null, true)
+        return
+      }
+      const normalized = origin.replace(/\/+$/, '').toLowerCase()
+      if (allowedOrigins.includes('*') || allowedOrigins.includes(normalized)) {
+        callback(null, true)
+        return
+      }
+      callback(null, false)
+    },
     credentials: true,
   })
 )
