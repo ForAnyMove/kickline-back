@@ -54,7 +54,7 @@ async function seed() {
       title: 'it flies away',
       subtitle: 'Play crash games with instant rounds.',
       cta_label: 'Play now',
-      cta_path: '/aviator',
+      cta_path: '/crash',
       image_key: 'hero.aviator',
       sort_order: 3,
     },
@@ -147,12 +147,12 @@ async function seed() {
   const homeCategories = [
     { id: 'home-slot-games', scope: 'home_game', slug: 'slot-games', title: 'Slot Games', header_title: 'Slot Games', count_label: '1,800+ games', path: '/slots', image_key: 'games.slots', icon: null, sort_order: 1 },
     { id: 'home-crash-games', scope: 'home_game', slug: 'crash-games', title: 'Crash Games', header_title: 'Crash Games', count_label: '1,800+ games', path: '/crash', image_key: 'games.crash', icon: null, sort_order: 2 },
-    { id: 'home-jackpots', scope: 'home_game', slug: 'jackpots', title: 'Jackpots', header_title: 'Jackpots', count_label: '1,800+ games', path: '/casino/jackpots', image_key: 'games.jackpots', icon: null, sort_order: 3 },
-    { id: 'home-drops-wins', scope: 'home_game', slug: 'drops-wins', title: 'Drops & wins', header_title: 'Drops & wins', count_label: '1,800+ games', path: '/casino/drops-wins', image_key: 'games.dropsWins', icon: null, sort_order: 4 },
+    { id: 'home-jackpots', scope: 'home_game', slug: 'jackpots', title: 'Jackpots', header_title: 'Jackpots', count_label: '1,800+ games', path: '/jackpots', image_key: 'games.jackpots', icon: null, sort_order: 3 },
+    { id: 'home-drops-wins', scope: 'home_game', slug: 'drops-wins', title: 'Drops & wins', header_title: 'Drops & wins', count_label: '1,800+ games', path: '/drops-wins', image_key: 'games.dropsWins', icon: null, sort_order: 4 },
     { id: 'home-live-casino', scope: 'home_game', slug: 'live-casino', title: 'Live casino', header_title: 'Live casino', count_label: '1,800+ games', path: '/live-casino', image_key: 'games.liveCasino', icon: null, sort_order: 5 },
-    { id: 'home-lite-games', scope: 'home_game', slug: 'lite-games', title: 'Lite Games', header_title: 'Lite Games', count_label: '1,800+ games', path: '/quick-games', image_key: 'games.lite', icon: null, sort_order: 6 },
-    { id: 'home-tables', scope: 'home_game', slug: 'tables', title: 'Tables', header_title: 'Tables', count_label: '1,800+ games', path: '/casino/tables', image_key: 'games.tables', icon: null, sort_order: 7 },
-    { id: 'home-instant-games', scope: 'home_game', slug: 'instant-games', title: 'Instant Games', header_title: 'Instant Games', count_label: '1,800+ games', path: '/quick-games', image_key: 'games.instant', icon: null, sort_order: 8 },
+    { id: 'home-lite-games', scope: 'home_game', slug: 'lite-games', title: 'Lite Games', header_title: 'Lite Games', count_label: '1,800+ games', path: '/lite-games', image_key: 'games.lite', icon: null, sort_order: 6 },
+    { id: 'home-tables', scope: 'home_game', slug: 'tables', title: 'Tables', header_title: 'Tables', count_label: '1,800+ games', path: '/tables', image_key: 'games.tables', icon: null, sort_order: 7 },
+    { id: 'home-instant-games', scope: 'home_game', slug: 'instant-games', title: 'Instant Games', header_title: 'Instant Games', count_label: '1,800+ games', path: '/instant-games', image_key: 'games.instant', icon: null, sort_order: 8 },
   ]
 
   const casinoSections = [

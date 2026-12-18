@@ -45,7 +45,7 @@ async function fetchHeroOffers() {
     title: row.title,
     subtitle: row.subtitle,
     ctaLabel: row.cta_label,
-    ctaPath: row.cta_path,
+    ctaPath: row.cta_path === '/aviator' ? '/crash' : row.cta_path,
     imageUrl: row.image_key,
   }))
 }
@@ -100,14 +100,22 @@ contentRouter.get('/home', async (_req, res) => {
           outcomes,
         }
       }),
-      gameCategories: (categoriesRes.data ?? []).map((c) => ({
-        id: c.slug,
-        title: c.title,
-        countLabel: c.count_label,
-        path: c.path ?? '/casino',
-        imageUrl: c.image_key,
-        isNew: c.is_new,
-      })),
+      gameCategories: (categoriesRes.data ?? []).map((c) => {
+        let resolvedPath = c.path ?? '/casino'
+        if (resolvedPath === '/quick-games') {
+          resolvedPath = c.slug === 'lite-games' ? '/lite-games' : '/instant-games'
+        } else if (resolvedPath.startsWith('/casino/')) {
+          resolvedPath = resolvedPath.replace(/^\/casino\//, '/')
+        }
+        return {
+          id: c.slug,
+          title: c.title,
+          countLabel: c.count_label,
+          path: resolvedPath,
+          imageUrl: c.image_key,
+          isNew: c.is_new,
+        }
+      }),
       promotions: (promosRes.data ?? []).map((p) => ({
         id: p.id,
         title: p.title_highlight,
@@ -468,9 +476,16 @@ async function buildLobbyResponse(scope: 'casino' | 'virtuals') {
 
   const gamesByCategory = new Map<string, typeof gamesRes.data>()
   for (const g of gamesRes.data ?? []) {
-    const list = gamesByCategory.get(g.category_id) ?? []
-    list.push(g)
-    gamesByCategory.set(g.category_id, list)
+    const targetCats: string[] =
+      Array.isArray(g.category_ids) && g.category_ids.length > 0
+        ? g.category_ids
+        : [g.category_id]
+
+    for (const catId of targetCats) {
+      const list = gamesByCategory.get(catId) ?? []
+      list.push(g)
+      gamesByCategory.set(catId, list)
+    }
   }
 
   return {

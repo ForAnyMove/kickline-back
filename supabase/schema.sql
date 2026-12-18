@@ -103,6 +103,7 @@ create table if not exists public.lobby_categories (
 create table if not exists public.lobby_games (
   id text primary key,
   category_id text not null references public.lobby_categories(id) on delete cascade,
+  category_ids text[] not null default '{}',
   title text not null,
   provider text not null,
   gradient text not null,

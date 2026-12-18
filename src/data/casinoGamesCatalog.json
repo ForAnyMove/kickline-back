@@ -1,0 +1,2857 @@
+[
+  {
+    "id": "game-aviator",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-crash"
+    ],
+    "title": "Aviator",
+    "provider": "Pragmatic Play",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "aviator",
+    "is_new": false,
+    "sort_order": 1
+  },
+  {
+    "id": "game-jetx",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-crash"
+    ],
+    "title": "JetX",
+    "provider": "Spribe",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "jetx",
+    "is_new": false,
+    "sort_order": 2
+  },
+  {
+    "id": "game-chicken-keke",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Chicken Keke",
+    "provider": "Kickline Originals",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "chicken-keke",
+    "is_new": false,
+    "sort_order": 3
+  },
+  {
+    "id": "game-multi-hot-5",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Multi Hot 5",
+    "provider": "Playson",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "multi-hot-5",
+    "is_new": false,
+    "sort_order": 4
+  },
+  {
+    "id": "game-skyward-storm",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-crash"
+    ],
+    "title": "Skyward Storm",
+    "provider": "SmartSoft",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "skyward-storm",
+    "is_new": false,
+    "sort_order": 5
+  },
+  {
+    "id": "game-aviatrix",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Aviatrix",
+    "provider": "Hacksaw",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "aviatrix",
+    "is_new": false,
+    "sort_order": 6
+  },
+  {
+    "id": "game-mines-originals",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games",
+      "casino-lite-games"
+    ],
+    "title": "Mines Originals",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "mines-originals",
+    "is_new": false,
+    "sort_order": 7
+  },
+  {
+    "id": "game-red-baron-rng",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Red Baron RNG",
+    "provider": "Kickline Originals",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "red-baron-rng",
+    "is_new": false,
+    "sort_order": 8
+  },
+  {
+    "id": "game-coin-strike-hold-and-win",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "Coin Strike: Hold and Win",
+    "provider": "Red Tiger",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "coin-strike-hold-and-win",
+    "is_new": false,
+    "sort_order": 9
+  },
+  {
+    "id": "game-sevens-and-fruits-20-lines",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "Sevens&Fruits: 20 lines",
+    "provider": "NetEnt",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "sevens-and-fruits-20-lines",
+    "is_new": false,
+    "sort_order": 10
+  },
+  {
+    "id": "game-comet",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Comet",
+    "provider": "Pragmatic Play",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "comet",
+    "is_new": false,
+    "sort_order": 11
+  },
+  {
+    "id": "game-hot-to-burn",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Hot to Burn",
+    "provider": "Spribe",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "hot-to-burn",
+    "is_new": false,
+    "sort_order": 12
+  },
+  {
+    "id": "game-christmas-crash",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Christmas Crash",
+    "provider": "Kickline Originals",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "christmas-crash",
+    "is_new": false,
+    "sort_order": 13
+  },
+  {
+    "id": "game-keno-original",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Keno Original",
+    "provider": "Kickline Originals",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "keno-original",
+    "is_new": false,
+    "sort_order": 14
+  },
+  {
+    "id": "game-crash-king",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Crash King",
+    "provider": "Kickline Originals",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "crash-king",
+    "is_new": false,
+    "sort_order": 15
+  },
+  {
+    "id": "game-jet-king",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Jet King",
+    "provider": "Kickline Originals",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "jet-king",
+    "is_new": false,
+    "sort_order": 16
+  },
+  {
+    "id": "game-plinko-originals",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Plinko Originals",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "plinko-originals",
+    "is_new": false,
+    "sort_order": 17
+  },
+  {
+    "id": "game-dice-original",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games",
+      "casino-lite-games"
+    ],
+    "title": "Dice Original",
+    "provider": "Kickline Originals",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "dice-original",
+    "is_new": false,
+    "sort_order": 18
+  },
+  {
+    "id": "game-dash-me-cash",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Dash Me Cash",
+    "provider": "Kickline Originals",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "dash-me-cash",
+    "is_new": false,
+    "sort_order": 19
+  },
+  {
+    "id": "game-fame-house",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Fame House",
+    "provider": "Kickline Originals",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "fame-house",
+    "is_new": false,
+    "sort_order": 20
+  },
+  {
+    "id": "game-score-ladder",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-instant-games"
+    ],
+    "title": "Score Ladder",
+    "provider": "Kickline Originals",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "score-ladder",
+    "is_new": false,
+    "sort_order": 21
+  },
+  {
+    "id": "game-navigator",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-new",
+      "casino-instant-games"
+    ],
+    "title": "Navigator",
+    "provider": "SolidIcon",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "navigator",
+    "is_new": true,
+    "sort_order": 22
+  },
+  {
+    "id": "game-split-x",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-new"
+    ],
+    "title": "Split X",
+    "provider": "Evolution",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "split-x",
+    "is_new": true,
+    "sort_order": 23
+  },
+  {
+    "id": "game-fishinator",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Fishinator",
+    "provider": "Playson",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "fishinator",
+    "is_new": false,
+    "sort_order": 24
+  },
+  {
+    "id": "game-propel-x",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Propel X",
+    "provider": "SmartSoft",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "propel-x",
+    "is_new": false,
+    "sort_order": 25
+  },
+  {
+    "id": "game-swiminator",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Swiminator",
+    "provider": "SolidIcon",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "swiminator",
+    "is_new": true,
+    "sort_order": 26
+  },
+  {
+    "id": "game-vfl",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "VFL",
+    "provider": "SolidIcon",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "vfl",
+    "is_new": true,
+    "sort_order": 27
+  },
+  {
+    "id": "game-high-flyer",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "High Flyer",
+    "provider": "Kickline Originals",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "high-flyer",
+    "is_new": false,
+    "sort_order": 28
+  },
+  {
+    "id": "game-punchinator",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Punchinator",
+    "provider": "SolidIcon",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "punchinator",
+    "is_new": true,
+    "sort_order": 29
+  },
+  {
+    "id": "game-skyward-deluxe",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Skyward Deluxe",
+    "provider": "NetEnt",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "skyward-deluxe",
+    "is_new": false,
+    "sort_order": 30
+  },
+  {
+    "id": "game-xmas-teddy-x1000",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "Xmas Teddy x1000",
+    "provider": "Pragmatic Play",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "xmas-teddy-x1000",
+    "is_new": true,
+    "sort_order": 31
+  },
+  {
+    "id": "game-x1500-sugar-teddy-2",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "x1500 Sugar Teddy 2",
+    "provider": "Spribe",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "x1500-sugar-teddy-2",
+    "is_new": true,
+    "sort_order": 32
+  },
+  {
+    "id": "game-kong-crush-x2500",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "Kong Crush x2500",
+    "provider": "Evolution",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "kong-crush-x2500",
+    "is_new": true,
+    "sort_order": 33
+  },
+  {
+    "id": "game-betking-starburst",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new",
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "BetKing Starburst",
+    "provider": "Playson",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "betking-starburst",
+    "is_new": true,
+    "sort_order": 34
+  },
+  {
+    "id": "game-road-block",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new",
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Road Block",
+    "provider": "SmartSoft",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "road-block",
+    "is_new": true,
+    "sort_order": 35
+  },
+  {
+    "id": "game-thunder-coins-xxxl-hold-and-win",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "Thunder Coins XXXL: Hold and Win",
+    "provider": "Hacksaw",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "thunder-coins-xxxl-hold-and-win",
+    "is_new": true,
+    "sort_order": 36
+  },
+  {
+    "id": "game-sugar-megarush",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "Sugar Megarush",
+    "provider": "Booming Games",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "sugar-megarush",
+    "is_new": true,
+    "sort_order": 37
+  },
+  {
+    "id": "game-big-bass-christmas-blast-1000",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "Big Bass Christmas Blast 1000",
+    "provider": "Kickline Originals",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "big-bass-christmas-blast-1000",
+    "is_new": true,
+    "sort_order": 38
+  },
+  {
+    "id": "game-super-golden-spins",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "Super Golden Spins",
+    "provider": "Red Tiger",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "super-golden-spins",
+    "is_new": true,
+    "sort_order": 39
+  },
+  {
+    "id": "game-double-mummys-jewels-1000",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "Double Mummy’s Jewels 1000",
+    "provider": "NetEnt",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "double-mummys-jewels-1000",
+    "is_new": true,
+    "sort_order": 40
+  },
+  {
+    "id": "game-4-scarab-coins-hold-and-win",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "4 Scarab Coins: Hold and Win",
+    "provider": "Pragmatic Play",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "4-scarab-coins-hold-and-win",
+    "is_new": false,
+    "sort_order": 41
+  },
+  {
+    "id": "game-burning-wins-classic-5-lines",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins",
+      "casino-jackpots",
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Burning Wins Classic 5 Lines",
+    "provider": "Spribe",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "burning-wins-classic-5-lines",
+    "is_new": false,
+    "sort_order": 42
+  },
+  {
+    "id": "game-clover-smash",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "Clover Smash",
+    "provider": "Evolution",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "clover-smash",
+    "is_new": false,
+    "sort_order": 43
+  },
+  {
+    "id": "game-thunder-coins-xxl-boostercells",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "Thunder Coins XXL: BoosterCells",
+    "provider": "Playson",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "thunder-coins-xxl-boostercells",
+    "is_new": false,
+    "sort_order": 44
+  },
+  {
+    "id": "game-3-roaring-bells-hold-and-win",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "3 Roaring Bells: Hold and Win",
+    "provider": "SmartSoft",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "3-roaring-bells-hold-and-win",
+    "is_new": false,
+    "sort_order": 45
+  },
+  {
+    "id": "game-golden-penny-x1000-super-wheel",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "Golden Penny x1000: Super Wheel",
+    "provider": "Hacksaw",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "golden-penny-x1000-super-wheel",
+    "is_new": false,
+    "sort_order": 46
+  },
+  {
+    "id": "game-beez-turn-wild",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "Beez turn Wild",
+    "provider": "Booming Games",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "beez-turn-wild",
+    "is_new": false,
+    "sort_order": 47
+  },
+  {
+    "id": "game-sugar-teddy-x1000",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins",
+      "casino-jackpots"
+    ],
+    "title": "Sugar Teddy X1000",
+    "provider": "Kickline Originals",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "sugar-teddy-x1000",
+    "is_new": false,
+    "sort_order": 48
+  },
+  {
+    "id": "game-burning-classics",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-new"
+    ],
+    "title": "Burning Classics",
+    "provider": "Booming Games",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "burning-classics",
+    "is_new": true,
+    "sort_order": 49
+  },
+  {
+    "id": "game-berserkin-buffalo-power-hit",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-new"
+    ],
+    "title": "Berserkin' Buffalo Power Hit",
+    "provider": "Booming Games",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "berserkin-buffalo-power-hit",
+    "is_new": true,
+    "sort_order": 50
+  },
+  {
+    "id": "game-fortune-surge",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-new"
+    ],
+    "title": "Fortune Surge",
+    "provider": "Booming Games",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "fortune-surge",
+    "is_new": true,
+    "sort_order": 51
+  },
+  {
+    "id": "game-tasty-bonanza-10000",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-new"
+    ],
+    "title": "Tasty Bonanza 10000",
+    "provider": "Booming Games",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "tasty-bonanza-10000",
+    "is_new": true,
+    "sort_order": 52
+  },
+  {
+    "id": "game-tasty-bonanza-max-scatter",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-new"
+    ],
+    "title": "Tasty Bonanza Max Scatter",
+    "provider": "Booming Games",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "tasty-bonanza-max-scatter",
+    "is_new": true,
+    "sort_order": 53
+  },
+  {
+    "id": "game-burning-classic-5000",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-new"
+    ],
+    "title": "Burning Classic 5000",
+    "provider": "Booming Games",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "burning-classic-5000",
+    "is_new": true,
+    "sort_order": 54
+  },
+  {
+    "id": "game-mr-oinksters-hold-and-win-10000",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-new"
+    ],
+    "title": "Mr. Oinkster's Hold and Win 10000",
+    "provider": "Booming Games",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "mr-oinksters-hold-and-win-10000",
+    "is_new": true,
+    "sort_order": 55
+  },
+  {
+    "id": "game-fish-tales-colossal-catch-link-and-loot",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-new"
+    ],
+    "title": "Fish Tales Colossal Catch: Link & Loot",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "fish-tales-colossal-catch-link-and-loot",
+    "is_new": true,
+    "sort_order": 56
+  },
+  {
+    "id": "game-rushinator",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Rushinator",
+    "provider": "SolidIcon",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "rushinator",
+    "is_new": true,
+    "sort_order": 57
+  },
+  {
+    "id": "game-dragon-dash",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Dragon Dash",
+    "provider": "SolidIcon",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "dragon-dash",
+    "is_new": true,
+    "sort_order": 58
+  },
+  {
+    "id": "game-penalty-from-the-streets",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Penalty, From the streets",
+    "provider": "SolidIcon",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "penalty-from-the-streets",
+    "is_new": true,
+    "sort_order": 59
+  },
+  {
+    "id": "game-quackinator",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Quackinator",
+    "provider": "SolidIcon",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "quackinator",
+    "is_new": true,
+    "sort_order": 60
+  },
+  {
+    "id": "game-supershoot-crash",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Supershoot Crash",
+    "provider": "SolidIcon",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "supershoot-crash",
+    "is_new": true,
+    "sort_order": 61
+  },
+  {
+    "id": "game-dragon-run",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Dragon Run",
+    "provider": "SolidIcon",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "dragon-run",
+    "is_new": true,
+    "sort_order": 62
+  },
+  {
+    "id": "game-lucky-leap",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Lucky Leap",
+    "provider": "SolidIcon",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "lucky-leap",
+    "is_new": true,
+    "sort_order": 63
+  },
+  {
+    "id": "game-unhooked",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-instant-games",
+      "casino-new"
+    ],
+    "title": "Unhooked!",
+    "provider": "SolidIcon",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "unhooked",
+    "is_new": true,
+    "sort_order": 64
+  },
+  {
+    "id": "game-gates-of-olympus-xmas-1000",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Gates of Olympus Xmas 1000",
+    "provider": "SmartSoft",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "gates-of-olympus-xmas-1000",
+    "is_new": false,
+    "sort_order": 65
+  },
+  {
+    "id": "game-sweet-bonanza-xmas",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Sweet Bonanza Xmas",
+    "provider": "Hacksaw",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "sweet-bonanza-xmas",
+    "is_new": false,
+    "sort_order": 66
+  },
+  {
+    "id": "game-santas-xmas-rush",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Santa’s Xmas Rush",
+    "provider": "Booming Games",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "santas-xmas-rush",
+    "is_new": false,
+    "sort_order": 67
+  },
+  {
+    "id": "game-penguins-christmas-party-time",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Penguins Christmas Party Time",
+    "provider": "Kickline Originals",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "penguins-christmas-party-time",
+    "is_new": false,
+    "sort_order": 68
+  },
+  {
+    "id": "game-ding-dong-christmas-bells",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Ding Dong Christmas Bells",
+    "provider": "Red Tiger",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "ding-dong-christmas-bells",
+    "is_new": false,
+    "sort_order": 69
+  },
+  {
+    "id": "game-starlight-christmas",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Starlight Christmas",
+    "provider": "NetEnt",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "starlight-christmas",
+    "is_new": false,
+    "sort_order": 70
+  },
+  {
+    "id": "game-bigger-bass-blizzard-christmas-catch",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Bigger Bass Blizzard - Christmas Catch",
+    "provider": "Pragmatic Play",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "bigger-bass-blizzard-christmas-catch",
+    "is_new": false,
+    "sort_order": 71
+  },
+  {
+    "id": "game-santas-great-gifts",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Santa's Great Gifts",
+    "provider": "Spribe",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "santas-great-gifts",
+    "is_new": false,
+    "sort_order": 72
+  },
+  {
+    "id": "game-christmas-big-bass-bonanza",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Christmas Big Bass Bonanza",
+    "provider": "Evolution",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "christmas-big-bass-bonanza",
+    "is_new": false,
+    "sort_order": 73
+  },
+  {
+    "id": "game-santas-wonderland",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Santa's Wonderland",
+    "provider": "Playson",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "santas-wonderland",
+    "is_new": false,
+    "sort_order": 74
+  },
+  {
+    "id": "game-christmas-carol-megaways",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Christmas Carol Megaways",
+    "provider": "SmartSoft",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "christmas-carol-megaways",
+    "is_new": false,
+    "sort_order": 75
+  },
+  {
+    "id": "game-santa",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-drops-wins"
+    ],
+    "title": "Santa",
+    "provider": "Hacksaw",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "santa",
+    "is_new": false,
+    "sort_order": 76
+  },
+  {
+    "id": "game-gates-of-olympus-roulette",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Gates of Olympus Roulette",
+    "provider": "Evolution",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "gates-of-olympus-roulette",
+    "is_new": false,
+    "sort_order": 77
+  },
+  {
+    "id": "game-mega-roulette",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Mega Roulette",
+    "provider": "Evolution",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "mega-roulette",
+    "is_new": false,
+    "sort_order": 78
+  },
+  {
+    "id": "game-powerup-roulette",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "PowerUP Roulette",
+    "provider": "Evolution",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "powerup-roulette",
+    "is_new": false,
+    "sort_order": 79
+  },
+  {
+    "id": "game-auto-roulette",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Auto Roulette",
+    "provider": "Evolution",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "auto-roulette",
+    "is_new": false,
+    "sort_order": 80
+  },
+  {
+    "id": "game-mega-wheel",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Mega Wheel",
+    "provider": "Evolution",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "mega-wheel",
+    "is_new": false,
+    "sort_order": 81
+  },
+  {
+    "id": "game-money-time",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Money Time",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "money-time",
+    "is_new": false,
+    "sort_order": 82
+  },
+  {
+    "id": "game-sweet-bonanza-candyland",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Sweet Bonanza CandyLand",
+    "provider": "Evolution",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "sweet-bonanza-candyland",
+    "is_new": false,
+    "sort_order": 83
+  },
+  {
+    "id": "game-big-bass-vegas-1000",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Big Bass Vegas 1000",
+    "provider": "Playson",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "big-bass-vegas-1000",
+    "is_new": false,
+    "sort_order": 84
+  },
+  {
+    "id": "game-treble-riches",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Treble Riches",
+    "provider": "SmartSoft",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "treble-riches",
+    "is_new": false,
+    "sort_order": 85
+  },
+  {
+    "id": "game-big-bass-halloween-splash-1000",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Big Bass Halloween Splash 1000",
+    "provider": "Hacksaw",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "big-bass-halloween-splash-1000",
+    "is_new": false,
+    "sort_order": 86
+  },
+  {
+    "id": "game-gates-of-olympus-2500",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Gates of Olympus 2500",
+    "provider": "Booming Games",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "gates-of-olympus-2500",
+    "is_new": false,
+    "sort_order": 87
+  },
+  {
+    "id": "game-sweet-rush-bonanza",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Sweet Rush Bonanza",
+    "provider": "Kickline Originals",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "sweet-rush-bonanza",
+    "is_new": false,
+    "sort_order": 88
+  },
+  {
+    "id": "game-gates-of-olympus-super-scatter",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Gates of Olympus Super Scatter",
+    "provider": "Red Tiger",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "gates-of-olympus-super-scatter",
+    "is_new": false,
+    "sort_order": 89
+  },
+  {
+    "id": "game-sweet-bonanza-super-scatter",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Sweet Bonanza Super Scatter",
+    "provider": "NetEnt",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "sweet-bonanza-super-scatter",
+    "is_new": false,
+    "sort_order": 90
+  },
+  {
+    "id": "game-mahjong-wins-super-scatter",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Mahjong Wins Super Scatter",
+    "provider": "Pragmatic Play",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "mahjong-wins-super-scatter",
+    "is_new": false,
+    "sort_order": 91
+  },
+  {
+    "id": "game-777-strike",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "777 Strike",
+    "provider": "Spribe",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "777-strike",
+    "is_new": false,
+    "sort_order": 92
+  },
+  {
+    "id": "game-gonzos-quest-megaways",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Gonzo's Quest Megaways",
+    "provider": "Evolution",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "gonzos-quest-megaways",
+    "is_new": false,
+    "sort_order": 93
+  },
+  {
+    "id": "game-cash-volt",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Cash Volt",
+    "provider": "Playson",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "cash-volt",
+    "is_new": false,
+    "sort_order": 94
+  },
+  {
+    "id": "game-sevens-and-fruits",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Sevens & Fruits",
+    "provider": "SmartSoft",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "sevens-and-fruits",
+    "is_new": false,
+    "sort_order": 95
+  },
+  {
+    "id": "game-royal-coins-2-hold-and-win",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Royal Coins 2: Hold and Win",
+    "provider": "Hacksaw",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "royal-coins-2-hold-and-win",
+    "is_new": false,
+    "sort_order": 96
+  },
+  {
+    "id": "game-crown-and-diamonds-hold-and-win",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Crown and Diamonds: Hold and Win",
+    "provider": "Booming Games",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "crown-and-diamonds-hold-and-win",
+    "is_new": false,
+    "sort_order": 97
+  },
+  {
+    "id": "game-thunder-coins-xxl-hold-and-win",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Thunder Coins XXL: Hold and Win",
+    "provider": "Kickline Originals",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "thunder-coins-xxl-hold-and-win",
+    "is_new": false,
+    "sort_order": 98
+  },
+  {
+    "id": "game-luxor-gold-hold-and-win",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Luxor Gold: Hold And Win",
+    "provider": "Red Tiger",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "luxor-gold-hold-and-win",
+    "is_new": false,
+    "sort_order": 99
+  },
+  {
+    "id": "game-energy-coins-hold-and-win",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Energy Coins: Hold and Win",
+    "provider": "NetEnt",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "energy-coins-hold-and-win",
+    "is_new": false,
+    "sort_order": 100
+  },
+  {
+    "id": "game-charge-the-clovers-hit-the-bonus",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Charge the Clovers: Hit The Bonus",
+    "provider": "Pragmatic Play",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "charge-the-clovers-hit-the-bonus",
+    "is_new": false,
+    "sort_order": 101
+  },
+  {
+    "id": "game-soccer-mania",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Soccer Mania",
+    "provider": "Spribe",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "soccer-mania",
+    "is_new": false,
+    "sort_order": 102
+  },
+  {
+    "id": "game-crazy-time",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Crazy Time",
+    "provider": "Evolution",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "crazy-time",
+    "is_new": false,
+    "sort_order": 103
+  },
+  {
+    "id": "game-lightning-dice",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Lightning Dice",
+    "provider": "Evolution",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "lightning-dice",
+    "is_new": false,
+    "sort_order": 104
+  },
+  {
+    "id": "game-lightning-roulette",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Lightning Roulette",
+    "provider": "Evolution",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "lightning-roulette",
+    "is_new": false,
+    "sort_order": 105
+  },
+  {
+    "id": "game-speed-blackjack-1-ruby",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Speed Blackjack 1 - Ruby",
+    "provider": "Evolution",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "speed-blackjack-1-ruby",
+    "is_new": false,
+    "sort_order": 106
+  },
+  {
+    "id": "game-first-person-xxxtreme-lightning-roulette",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "First Person XXXtreme Lightning Roulette",
+    "provider": "Evolution",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "first-person-xxxtreme-lightning-roulette",
+    "is_new": false,
+    "sort_order": 107
+  },
+  {
+    "id": "game-blackjack-9-azure-azure-studio-i",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Blackjack 9 - Azure (Azure Studio I)",
+    "provider": "Evolution",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "blackjack-9-azure-azure-studio-i",
+    "is_new": false,
+    "sort_order": 108
+  },
+  {
+    "id": "game-roulette-ruby",
+    "category_id": "casino-live-casino",
+    "category_ids": [
+      "casino-live-casino",
+      "casino-tables"
+    ],
+    "title": "Roulette Ruby",
+    "provider": "Evolution",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "roulette-ruby",
+    "is_new": false,
+    "sort_order": 109
+  },
+  {
+    "id": "game-crash-game-1",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-new"
+    ],
+    "title": "Crash Turbo #1",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "crash-game-1",
+    "is_new": true,
+    "sort_order": 110
+  },
+  {
+    "id": "game-crash-game-2",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-new"
+    ],
+    "title": "Crash Turbo #2",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "crash-game-2",
+    "is_new": true,
+    "sort_order": 111
+  },
+  {
+    "id": "game-crash-game-3",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-new"
+    ],
+    "title": "Crash Turbo #3",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "crash-game-3",
+    "is_new": true,
+    "sort_order": 112
+  },
+  {
+    "id": "game-crash-game-4",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash",
+      "casino-new"
+    ],
+    "title": "Crash Turbo #4",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "crash-game-4",
+    "is_new": true,
+    "sort_order": 113
+  },
+  {
+    "id": "game-crash-game-5",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Crash Turbo #5",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "crash-game-5",
+    "is_new": false,
+    "sort_order": 114
+  },
+  {
+    "id": "game-crash-game-6",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Crash Turbo #6",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "crash-game-6",
+    "is_new": false,
+    "sort_order": 115
+  },
+  {
+    "id": "game-crash-game-7",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Crash Turbo #7",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "crash-game-7",
+    "is_new": false,
+    "sort_order": 116
+  },
+  {
+    "id": "game-crash-game-8",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Crash Turbo #8",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "crash-game-8",
+    "is_new": false,
+    "sort_order": 117
+  },
+  {
+    "id": "game-crash-game-9",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Crash Turbo #9",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "crash-game-9",
+    "is_new": false,
+    "sort_order": 118
+  },
+  {
+    "id": "game-crash-game-10",
+    "category_id": "casino-crash",
+    "category_ids": [
+      "casino-crash"
+    ],
+    "title": "Crash Turbo #10",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "crash-game-10",
+    "is_new": false,
+    "sort_order": 119
+  },
+  {
+    "id": "game-drop-game-1",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #1",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "drop-game-1",
+    "is_new": false,
+    "sort_order": 120
+  },
+  {
+    "id": "game-drop-game-2",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #2",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "drop-game-2",
+    "is_new": false,
+    "sort_order": 121
+  },
+  {
+    "id": "game-drop-game-3",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #3",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "drop-game-3",
+    "is_new": false,
+    "sort_order": 122
+  },
+  {
+    "id": "game-drop-game-4",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #4",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "drop-game-4",
+    "is_new": false,
+    "sort_order": 123
+  },
+  {
+    "id": "game-drop-game-5",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #5",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "drop-game-5",
+    "is_new": false,
+    "sort_order": 124
+  },
+  {
+    "id": "game-drop-game-6",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #6",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "drop-game-6",
+    "is_new": false,
+    "sort_order": 125
+  },
+  {
+    "id": "game-drop-game-7",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #7",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "drop-game-7",
+    "is_new": false,
+    "sort_order": 126
+  },
+  {
+    "id": "game-drop-game-8",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #8",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "drop-game-8",
+    "is_new": false,
+    "sort_order": 127
+  },
+  {
+    "id": "game-drop-game-9",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #9",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "drop-game-9",
+    "is_new": false,
+    "sort_order": 128
+  },
+  {
+    "id": "game-drop-game-10",
+    "category_id": "casino-drops-wins",
+    "category_ids": [
+      "casino-drops-wins"
+    ],
+    "title": "Drops & Wins #10",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "drop-game-10",
+    "is_new": false,
+    "sort_order": 129
+  },
+  {
+    "id": "game-exclusive-game-1",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-jackpots"
+    ],
+    "title": "Kickline Exclusive #1",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "exclusive-game-1",
+    "is_new": false,
+    "sort_order": 130
+  },
+  {
+    "id": "game-exclusive-game-2",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-jackpots"
+    ],
+    "title": "Kickline Exclusive #2",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "exclusive-game-2",
+    "is_new": false,
+    "sort_order": 131
+  },
+  {
+    "id": "game-exclusive-game-3",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-jackpots"
+    ],
+    "title": "Kickline Exclusive #3",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "exclusive-game-3",
+    "is_new": false,
+    "sort_order": 132
+  },
+  {
+    "id": "game-exclusive-game-4",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives",
+      "casino-jackpots"
+    ],
+    "title": "Kickline Exclusive #4",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "exclusive-game-4",
+    "is_new": false,
+    "sort_order": 133
+  },
+  {
+    "id": "game-exclusive-game-5",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Kickline Exclusive #5",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "exclusive-game-5",
+    "is_new": false,
+    "sort_order": 134
+  },
+  {
+    "id": "game-exclusive-game-6",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Kickline Exclusive #6",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "exclusive-game-6",
+    "is_new": false,
+    "sort_order": 135
+  },
+  {
+    "id": "game-exclusive-game-7",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Kickline Exclusive #7",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "exclusive-game-7",
+    "is_new": false,
+    "sort_order": 136
+  },
+  {
+    "id": "game-exclusive-game-8",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Kickline Exclusive #8",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "exclusive-game-8",
+    "is_new": false,
+    "sort_order": 137
+  },
+  {
+    "id": "game-exclusive-game-9",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Kickline Exclusive #9",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "exclusive-game-9",
+    "is_new": false,
+    "sort_order": 138
+  },
+  {
+    "id": "game-exclusive-game-10",
+    "category_id": "casino-exclusives",
+    "category_ids": [
+      "casino-exclusives"
+    ],
+    "title": "Kickline Exclusive #10",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "exclusive-game-10",
+    "is_new": false,
+    "sort_order": 139
+  },
+  {
+    "id": "game-instant-game-1",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #1",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "instant-game-1",
+    "is_new": false,
+    "sort_order": 140
+  },
+  {
+    "id": "game-instant-game-2",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #2",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "instant-game-2",
+    "is_new": false,
+    "sort_order": 141
+  },
+  {
+    "id": "game-instant-game-3",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #3",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "instant-game-3",
+    "is_new": false,
+    "sort_order": 142
+  },
+  {
+    "id": "game-instant-game-4",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #4",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "instant-game-4",
+    "is_new": false,
+    "sort_order": 143
+  },
+  {
+    "id": "game-instant-game-5",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #5",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "instant-game-5",
+    "is_new": false,
+    "sort_order": 144
+  },
+  {
+    "id": "game-instant-game-6",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #6",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "instant-game-6",
+    "is_new": false,
+    "sort_order": 145
+  },
+  {
+    "id": "game-instant-game-7",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #7",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "instant-game-7",
+    "is_new": false,
+    "sort_order": 146
+  },
+  {
+    "id": "game-instant-game-8",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #8",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "instant-game-8",
+    "is_new": false,
+    "sort_order": 147
+  },
+  {
+    "id": "game-instant-game-9",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #9",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "instant-game-9",
+    "is_new": false,
+    "sort_order": 148
+  },
+  {
+    "id": "game-instant-game-10",
+    "category_id": "casino-instant-games",
+    "category_ids": [
+      "casino-instant-games"
+    ],
+    "title": "Instant Win #10",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "instant-game-10",
+    "is_new": false,
+    "sort_order": 149
+  },
+  {
+    "id": "game-lite-game-1",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Lite Arcade #1",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "lite-game-1",
+    "is_new": false,
+    "sort_order": 150
+  },
+  {
+    "id": "game-lite-game-2",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Lite Arcade #2",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "lite-game-2",
+    "is_new": false,
+    "sort_order": 151
+  },
+  {
+    "id": "game-lite-game-3",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Lite Arcade #3",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "lite-game-3",
+    "is_new": false,
+    "sort_order": 152
+  },
+  {
+    "id": "game-lite-game-4",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Lite Arcade #4",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "lite-game-4",
+    "is_new": false,
+    "sort_order": 153
+  },
+  {
+    "id": "game-lite-game-5",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games",
+      "casino-instant-games"
+    ],
+    "title": "Lite Arcade #5",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "lite-game-5",
+    "is_new": false,
+    "sort_order": 154
+  },
+  {
+    "id": "game-lite-game-6",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games"
+    ],
+    "title": "Lite Arcade #6",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "lite-game-6",
+    "is_new": false,
+    "sort_order": 155
+  },
+  {
+    "id": "game-lite-game-7",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games"
+    ],
+    "title": "Lite Arcade #7",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "lite-game-7",
+    "is_new": false,
+    "sort_order": 156
+  },
+  {
+    "id": "game-lite-game-8",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games"
+    ],
+    "title": "Lite Arcade #8",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "lite-game-8",
+    "is_new": false,
+    "sort_order": 157
+  },
+  {
+    "id": "game-lite-game-9",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games"
+    ],
+    "title": "Lite Arcade #9",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "lite-game-9",
+    "is_new": false,
+    "sort_order": 158
+  },
+  {
+    "id": "game-lite-game-10",
+    "category_id": "casino-lite-games",
+    "category_ids": [
+      "casino-lite-games"
+    ],
+    "title": "Lite Arcade #10",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "lite-game-10",
+    "is_new": false,
+    "sort_order": 159
+  },
+  {
+    "id": "game-new-game-1",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #1",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "new-game-1",
+    "is_new": true,
+    "sort_order": 160
+  },
+  {
+    "id": "game-new-game-2",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #2",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "new-game-2",
+    "is_new": true,
+    "sort_order": 161
+  },
+  {
+    "id": "game-new-game-3",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #3",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "new-game-3",
+    "is_new": true,
+    "sort_order": 162
+  },
+  {
+    "id": "game-new-game-4",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #4",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "new-game-4",
+    "is_new": true,
+    "sort_order": 163
+  },
+  {
+    "id": "game-new-game-5",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #5",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "new-game-5",
+    "is_new": true,
+    "sort_order": 164
+  },
+  {
+    "id": "game-new-game-6",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #6",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "new-game-6",
+    "is_new": true,
+    "sort_order": 165
+  },
+  {
+    "id": "game-new-game-7",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #7",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "new-game-7",
+    "is_new": true,
+    "sort_order": 166
+  },
+  {
+    "id": "game-new-game-8",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #8",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "new-game-8",
+    "is_new": true,
+    "sort_order": 167
+  },
+  {
+    "id": "game-new-game-9",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #9",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "new-game-9",
+    "is_new": true,
+    "sort_order": 168
+  },
+  {
+    "id": "game-new-game-10",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #10",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "new-game-10",
+    "is_new": true,
+    "sort_order": 169
+  },
+  {
+    "id": "game-new-game-11",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #11",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "new-game-11",
+    "is_new": true,
+    "sort_order": 170
+  },
+  {
+    "id": "game-new-game-12",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #12",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "new-game-12",
+    "is_new": true,
+    "sort_order": 171
+  },
+  {
+    "id": "game-new-game-13",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #13",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "new-game-13",
+    "is_new": true,
+    "sort_order": 172
+  },
+  {
+    "id": "game-new-game-14",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #14",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "new-game-14",
+    "is_new": true,
+    "sort_order": 173
+  },
+  {
+    "id": "game-new-game-15",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #15",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "new-game-15",
+    "is_new": true,
+    "sort_order": 174
+  },
+  {
+    "id": "game-new-game-16",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #16",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "new-game-16",
+    "is_new": true,
+    "sort_order": 175
+  },
+  {
+    "id": "game-new-game-17",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #17",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "new-game-17",
+    "is_new": true,
+    "sort_order": 176
+  },
+  {
+    "id": "game-new-game-18",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #18",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "new-game-18",
+    "is_new": true,
+    "sort_order": 177
+  },
+  {
+    "id": "game-new-game-19",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #19",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "new-game-19",
+    "is_new": true,
+    "sort_order": 178
+  },
+  {
+    "id": "game-new-game-20",
+    "category_id": "casino-new",
+    "category_ids": [
+      "casino-new"
+    ],
+    "title": "New Release #20",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "new-game-20",
+    "is_new": true,
+    "sort_order": 179
+  },
+  {
+    "id": "game-slot-game-1",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #1",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "slot-game-1",
+    "is_new": false,
+    "sort_order": 180
+  },
+  {
+    "id": "game-slot-game-2",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #2",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "slot-game-2",
+    "is_new": false,
+    "sort_order": 181
+  },
+  {
+    "id": "game-slot-game-3",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Slot Classic #3",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "slot-game-3",
+    "is_new": false,
+    "sort_order": 182
+  },
+  {
+    "id": "game-slot-game-4",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #4",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "slot-game-4",
+    "is_new": false,
+    "sort_order": 183
+  },
+  {
+    "id": "game-slot-game-5",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #5",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "slot-game-5",
+    "is_new": false,
+    "sort_order": 184
+  },
+  {
+    "id": "game-slot-game-6",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Slot Classic #6",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "slot-game-6",
+    "is_new": false,
+    "sort_order": 185
+  },
+  {
+    "id": "game-slot-game-7",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #7",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "slot-game-7",
+    "is_new": false,
+    "sort_order": 186
+  },
+  {
+    "id": "game-slot-game-8",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #8",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "slot-game-8",
+    "is_new": false,
+    "sort_order": 187
+  },
+  {
+    "id": "game-slot-game-9",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Slot Classic #9",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "slot-game-9",
+    "is_new": false,
+    "sort_order": 188
+  },
+  {
+    "id": "game-slot-game-10",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #10",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "slot-game-10",
+    "is_new": false,
+    "sort_order": 189
+  },
+  {
+    "id": "game-slot-game-11",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #11",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "slot-game-11",
+    "is_new": false,
+    "sort_order": 190
+  },
+  {
+    "id": "game-slot-game-12",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Slot Classic #12",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "slot-game-12",
+    "is_new": false,
+    "sort_order": 191
+  },
+  {
+    "id": "game-slot-game-13",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #13",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "slot-game-13",
+    "is_new": false,
+    "sort_order": 192
+  },
+  {
+    "id": "game-slot-game-14",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #14",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "slot-game-14",
+    "is_new": false,
+    "sort_order": 193
+  },
+  {
+    "id": "game-slot-game-15",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Slot Classic #15",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "slot-game-15",
+    "is_new": false,
+    "sort_order": 194
+  },
+  {
+    "id": "game-slot-game-16",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #16",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "slot-game-16",
+    "is_new": false,
+    "sort_order": 195
+  },
+  {
+    "id": "game-slot-game-17",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #17",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "slot-game-17",
+    "is_new": false,
+    "sort_order": 196
+  },
+  {
+    "id": "game-slot-game-18",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot",
+      "casino-jackpots"
+    ],
+    "title": "Slot Classic #18",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "slot-game-18",
+    "is_new": false,
+    "sort_order": 197
+  },
+  {
+    "id": "game-slot-game-19",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #19",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "slot-game-19",
+    "is_new": false,
+    "sort_order": 198
+  },
+  {
+    "id": "game-slot-game-20",
+    "category_id": "casino-slot",
+    "category_ids": [
+      "casino-slot"
+    ],
+    "title": "Slot Classic #20",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "slot-game-20",
+    "is_new": false,
+    "sort_order": 199
+  },
+  {
+    "id": "game-table-game-1",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables",
+      "casino-live-casino"
+    ],
+    "title": "Royal Table #1",
+    "provider": "SmartSoft",
+    "gradient": "from-red-900 via-status-danger to-red-950",
+    "image_key": "table-game-1",
+    "is_new": false,
+    "sort_order": 200
+  },
+  {
+    "id": "game-table-game-2",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables",
+      "casino-live-casino"
+    ],
+    "title": "Royal Table #2",
+    "provider": "Hacksaw",
+    "gradient": "from-purple-900 via-purple-600 to-purple-950",
+    "image_key": "table-game-2",
+    "is_new": false,
+    "sort_order": 201
+  },
+  {
+    "id": "game-table-game-3",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables",
+      "casino-live-casino"
+    ],
+    "title": "Royal Table #3",
+    "provider": "Booming Games",
+    "gradient": "from-rose-900 via-rose-600 to-rose-950",
+    "image_key": "table-game-3",
+    "is_new": false,
+    "sort_order": 202
+  },
+  {
+    "id": "game-table-game-4",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables",
+      "casino-live-casino"
+    ],
+    "title": "Royal Table #4",
+    "provider": "Kickline Originals",
+    "gradient": "from-pink-900 via-pink-600 to-rose-950",
+    "image_key": "table-game-4",
+    "is_new": false,
+    "sort_order": 203
+  },
+  {
+    "id": "game-table-game-5",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables",
+      "casino-live-casino"
+    ],
+    "title": "Royal Table #5",
+    "provider": "Red Tiger",
+    "gradient": "from-cyan-900 via-cyan-600 to-blue-950",
+    "image_key": "table-game-5",
+    "is_new": false,
+    "sort_order": 204
+  },
+  {
+    "id": "game-table-game-6",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables",
+      "casino-live-casino"
+    ],
+    "title": "Royal Table #6",
+    "provider": "NetEnt",
+    "gradient": "from-amber-900 via-amber-600 to-stone-950",
+    "image_key": "table-game-6",
+    "is_new": false,
+    "sort_order": 205
+  },
+  {
+    "id": "game-table-game-7",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables",
+      "casino-live-casino"
+    ],
+    "title": "Royal Table #7",
+    "provider": "Pragmatic Play",
+    "gradient": "from-fuchsia-900 via-fuchsia-600 to-purple-950",
+    "image_key": "table-game-7",
+    "is_new": false,
+    "sort_order": 206
+  },
+  {
+    "id": "game-table-game-8",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables"
+    ],
+    "title": "Royal Table #8",
+    "provider": "Spribe",
+    "gradient": "from-emerald-950 via-emerald-800 to-emerald-950",
+    "image_key": "table-game-8",
+    "is_new": false,
+    "sort_order": 207
+  },
+  {
+    "id": "game-table-game-9",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables"
+    ],
+    "title": "Royal Table #9",
+    "provider": "Evolution",
+    "gradient": "from-blue-900 via-blue-500 to-text-primary",
+    "image_key": "table-game-9",
+    "is_new": false,
+    "sort_order": 208
+  },
+  {
+    "id": "game-table-game-10",
+    "category_id": "casino-tables",
+    "category_ids": [
+      "casino-tables"
+    ],
+    "title": "Royal Table #10",
+    "provider": "Playson",
+    "gradient": "from-sky-600 via-sky-500 to-sky-700",
+    "image_key": "table-game-10",
+    "is_new": false,
+    "sort_order": 209
+  }
+]

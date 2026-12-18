@@ -8,6 +8,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "seed": "tsx src/scripts/seed.ts",
+    "seed:games": "tsx src/scripts/seedGames.ts",
     "sync:odds": "tsx src/scripts/syncOdds.ts"
   },
   "dependencies": {
