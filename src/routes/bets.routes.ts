@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { supabaseAdmin } from '../config/supabase.js'
 import { type AuthenticatedRequest, requireAuth } from '../middleware/auth.js'
+import { accountService } from '../services/account.service.js'
 import { calculateDoubleChanceOdds } from '../services/oddsSync.service.js'
 
 export const betsRouter = Router()
@@ -41,6 +42,13 @@ betsRouter.post('/', requireAuth, async (req: AuthenticatedRequest, res) => {
 
   const userId = req.user!.id
   const { stake, picks } = parsed.data
+
+  try {
+    await accountService.assertBetAllowed(userId, stake)
+  } catch (err) {
+    res.status(400).json({ error: (err as Error).message })
+    return
+  }
 
   const { data: profile, error: profileErr } = await supabaseAdmin
     .from('profiles')
@@ -210,6 +218,14 @@ betsRouter.post('/', requireAuth, async (req: AuthenticatedRequest, res) => {
     .update({ balance: newBalance })
     .eq('id', userId)
 
+  await accountService.recordBetPlaced(userId, {
+    ticketId: bet.ticket_id,
+    stake: Number(bet.stake),
+    possibleWin: Number(bet.possible_win),
+    balanceAfter: newBalance,
+    placedAt: bet.created_at,
+  })
+
   res.status(201).json({
     ticketId: bet.ticket_id,
     totalOdds: Number(bet.total_odds),
@@ -222,6 +238,8 @@ betsRouter.post('/', requireAuth, async (req: AuthenticatedRequest, res) => {
 
 betsRouter.get('/my', requireAuth, async (req: AuthenticatedRequest, res) => {
   const userId = req.user!.id
+  let betsData: Record<string, unknown>[] = []
+
   const { data, error } = await supabaseAdmin
     .from('bets')
     .select('id, ticket_id, total_odds, stake, possible_win, status, settled_at, created_at, bet_picks(*)')
@@ -239,9 +257,67 @@ betsRouter.get('/my', requireAuth, async (req: AuthenticatedRequest, res) => {
       res.status(500).json({ error: fallback.error.message })
       return
     }
-    res.json({ bets: fallback.data ?? [] })
-    return
+    betsData = (fallback.data ?? []) as Record<string, unknown>[]
+  } else {
+    betsData = (data ?? []) as Record<string, unknown>[]
   }
 
-  res.json({ bets: data ?? [] })
+  // Enrich bet_picks with live/completed match status & scores from sport_matches
+  const matchIds = new Set<string>()
+  for (const b of betsData) {
+    const picks = (b.bet_picks as Record<string, unknown>[] | undefined) ?? []
+    for (const p of picks) {
+      if (p.match_id) matchIds.add(String(p.match_id))
+    }
+  }
+
+  const matchInfoById = new Map<
+    string,
+    {
+      is_live: boolean
+      completed: boolean
+      home_score: number | null
+      away_score: number | null
+      score_or_time: string
+    }
+  >()
+
+  if (matchIds.size > 0) {
+    const { data: matches } = await supabaseAdmin
+      .from('sport_matches')
+      .select('id, is_live, completed, home_score, away_score, score_or_time')
+      .in('id', Array.from(matchIds))
+
+    for (const m of matches ?? []) {
+      matchInfoById.set(m.id, {
+        is_live: Boolean(m.is_live),
+        completed: Boolean(m.completed),
+        home_score: m.home_score ?? null,
+        away_score: m.away_score ?? null,
+        score_or_time: String(m.score_or_time ?? ''),
+      })
+    }
+  }
+
+  const enriched = betsData.map((b) => {
+    const picks = ((b.bet_picks as Record<string, unknown>[] | undefined) ?? []).map(
+      (p) => {
+        const mInfo = matchInfoById.get(String(p.match_id ?? ''))
+        return {
+          ...p,
+          match_score_label: mInfo?.score_or_time ?? null,
+          match_is_live: mInfo?.is_live ?? false,
+          match_completed: mInfo?.completed ?? false,
+          home_score: mInfo?.home_score ?? null,
+          away_score: mInfo?.away_score ?? null,
+        }
+      }
+    )
+    return {
+      ...b,
+      bet_picks: picks,
+    }
+  })
+
+  res.json({ bets: enriched })
 })

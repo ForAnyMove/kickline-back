@@ -1,6 +1,7 @@
 import { env, type OddsPlanTier } from '../config/env.js'
 import { ODDS_TIER_PRESETS, type OddsTierPreset } from '../config/oddsPresets.js'
 import { supabaseAdmin } from '../config/supabase.js'
+import { accountService } from './account.service.js'
 
 const ODDS_API_BASE = 'https://api.the-odds-api.com/v4'
 
@@ -1188,7 +1189,7 @@ class OddsSyncService {
     try {
       const { data: pendingBets, error } = await supabaseAdmin
         .from('bets')
-        .select('id, user_id, possible_win, status, bet_picks(*)')
+        .select('id, ticket_id, user_id, possible_win, status, bet_picks(*)')
         .eq('status', 'pending')
 
       if (error || !pendingBets || pendingBets.length === 0) return
@@ -1270,14 +1271,22 @@ class OddsSyncService {
         }
 
         if (hasLostPick) {
+          const settledAt = new Date().toISOString()
           await supabaseAdmin
             .from('bets')
-            .update({ status: 'lost', settled_at: new Date().toISOString() })
+            .update({ status: 'lost', settled_at: settledAt })
             .eq('id', bet.id)
+          await accountService.recordBetSettled(bet.user_id, {
+            ticketId: String((bet as { ticket_id?: string }).ticket_id ?? bet.id),
+            status: 'lost',
+            payout: 0,
+            settledAt,
+          })
         } else if (!hasPendingPick) {
+          const settledAt = new Date().toISOString()
           await supabaseAdmin
             .from('bets')
-            .update({ status: 'won', settled_at: new Date().toISOString() })
+            .update({ status: 'won', settled_at: settledAt })
             .eq('id', bet.id)
 
           const { data: profile } = await supabaseAdmin
@@ -1286,8 +1295,9 @@ class OddsSyncService {
             .eq('id', bet.user_id)
             .maybeSingle()
 
+          let updatedBalance: number | undefined
           if (profile) {
-            const updatedBalance = Number(
+            updatedBalance = Number(
               (Number(profile.balance) + Number(bet.possible_win)).toFixed(2)
             )
             await supabaseAdmin
@@ -1295,6 +1305,14 @@ class OddsSyncService {
               .update({ balance: updatedBalance })
               .eq('id', bet.user_id)
           }
+
+          await accountService.recordBetSettled(bet.user_id, {
+            ticketId: String((bet as { ticket_id?: string }).ticket_id ?? bet.id),
+            status: 'won',
+            payout: Number(bet.possible_win),
+            balanceAfter: updatedBalance,
+            settledAt,
+          })
         }
       }
     } catch {

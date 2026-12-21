@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { supabaseAdmin, supabaseAuth } from '../config/supabase.js'
 import { type AuthenticatedRequest, requireAuth } from '../middleware/auth.js'
+import { accountService } from '../services/account.service.js'
 
 export const authRouter = Router()
 
@@ -51,14 +52,15 @@ authRouter.post('/register', async (req, res) => {
     return
   }
 
+  const userPayload = await accountService.getAuthMePayload(
+    created.user.id,
+    req
+  )
+
   res.status(201).json({
     accessToken: sessionData.session.access_token,
     refreshToken: sessionData.session.refresh_token,
-    user: {
-      id: created.user.id,
-      email,
-      balance: 50000,
-    },
+    user: userPayload,
   })
 })
 
@@ -80,20 +82,12 @@ authRouter.post('/login', async (req, res) => {
     return
   }
 
-  const { data: profile } = await supabaseAdmin
-    .from('profiles')
-    .select('id, email, balance')
-    .eq('id', data.user.id)
-    .single()
+  const userPayload = await accountService.getAuthMePayload(data.user.id, req)
 
   res.json({
     accessToken: data.session.access_token,
     refreshToken: data.session.refresh_token,
-    user: profile ?? {
-      id: data.user.id,
-      email: data.user.email ?? email,
-      balance: 50000,
-    },
+    user: userPayload,
   })
 })
 
@@ -120,17 +114,13 @@ authRouter.post('/refresh', async (req, res) => {
 })
 
 authRouter.get('/me', requireAuth, async (req: AuthenticatedRequest, res) => {
-  const userId = req.user!.id
-  const { data: profile, error } = await supabaseAdmin
-    .from('profiles')
-    .select('id, email, balance, created_at')
-    .eq('id', userId)
-    .single()
-
-  if (error || !profile) {
-    res.status(404).json({ error: 'Profile not found' })
-    return
+  try {
+    const userPayload = await accountService.getAuthMePayload(
+      req.user!.id,
+      req
+    )
+    res.json({ user: userPayload })
+  } catch (err) {
+    res.status(404).json({ error: (err as Error).message })
   }
-
-  res.json({ user: profile })
 })
