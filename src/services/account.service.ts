@@ -45,6 +45,7 @@ export interface AccountProfileDto {
   accountNumber: string
   email: string
   balance: number
+  freeSpins: number
   firstName: string
   lastName: string
   dateOfBirth: string | null
@@ -150,6 +151,7 @@ interface StoredSessionRecord {
 interface MetadataAccountStore {
   version: number
   accountNumber: string
+  freeSpins: number
   firstName: string
   lastName: string
   dateOfBirth: string | null
@@ -366,6 +368,7 @@ function createInitialStore(
   return {
     version: 1,
     accountNumber,
+    freeSpins: 0,
     firstName: '',
     lastName: '',
     dateOfBirth: null,
@@ -465,6 +468,14 @@ class AccountService {
     const store: MetadataAccountStore = {
       ...defaults,
       ...existing,
+      freeSpins:
+        typeof (profileRow as Record<string, unknown> | null)?.free_spins ===
+        'number'
+          ? Math.max(
+              Number((profileRow as Record<string, unknown>).free_spins),
+              Number(existing?.freeSpins ?? 0)
+            )
+          : Number(existing?.freeSpins ?? 0),
       accountNumber:
         (profileRow as Record<string, unknown> | null)?.account_number
           ? String((profileRow as Record<string, unknown>).account_number)
@@ -540,6 +551,7 @@ class AccountService {
           .from('profiles')
           .update({
             account_number: store.accountNumber,
+            free_spins: store.freeSpins,
             first_name: store.firstName || null,
             last_name: store.lastName || null,
             date_of_birth: store.dateOfBirth || null,
@@ -672,6 +684,7 @@ class AccountService {
       accountNumber: store.accountNumber,
       email,
       balance,
+      freeSpins: store.freeSpins,
       firstName: store.firstName,
       lastName: store.lastName,
       dateOfBirth: store.dateOfBirth,
@@ -1476,6 +1489,64 @@ class AccountService {
     } catch {
       // Non-fatal
     }
+  }
+
+  /**
+   * Credits won Free Spins from the Lucky Wheel to the user's account,
+   * records a "Pending First Deposit" bonus item, and pushes an inbox notification.
+   */
+  async creditFreeSpins(
+    userId: string,
+    spinsWon: number,
+    codeMasked: string
+  ): Promise<{ totalFreeSpins: number }> {
+    const { rawMetadata, store } = await this.loadUserContext(userId)
+    const nextSpins = Math.max(0, Number(store.freeSpins ?? 0) + spinsWon)
+    store.freeSpins = nextSpins
+
+    const nowIso = new Date().toISOString()
+    const expiresAt = new Date(Date.now() + 30 * 86_400_000).toISOString()
+
+    store.bonuses.unshift({
+      id: crypto.randomUUID(),
+      templateId: 'lucky-wheel-spins',
+      title: `Lucky Wheel Reward: ${spinsWon} Free Spins`,
+      badge: 'Wheel Prize',
+      category: 'casino',
+      amountLabel: `${spinsWon} Free Spins`,
+      bonusAmount: 0,
+      wageringTarget: 0,
+      wageringProgress: 0,
+      status: 'active',
+      terms: `Won via Lucky Wheel code (${codeMasked}). These ${spinsWon} Free Spins are reserved on your account and become available to play immediately after your first qualifying deposit.`,
+      activatedAt: nowIso,
+      expiresAt,
+    })
+
+    store.notifications.unshift({
+      id: crypto.randomUUID(),
+      category: 'bonus',
+      title: `You Received ${spinsWon} Free Spins!`,
+      body: `${spinsWon} Free Spins from the Lucky Wheel have been credited to your account. Make your first deposit to unlock and use your spins in eligible casino games.`,
+      actionPath: '/account/wallet?tab=deposit',
+      actionLabel: 'Make First Deposit',
+      isRead: false,
+      createdAt: nowIso,
+    })
+
+    await this.saveStore(userId, rawMetadata, store)
+
+    // Best-effort direct update if `profiles.free_spins` column is migrated
+    try {
+      await supabaseAdmin
+        .from('profiles')
+        .update({ free_spins: nextSpins })
+        .eq('id', userId)
+    } catch {
+      // Handled by hybrid store
+    }
+
+    return { totalFreeSpins: nextSpins }
   }
 }
 

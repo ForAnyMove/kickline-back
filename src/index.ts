@@ -5,6 +5,7 @@ import { authRouter } from './routes/auth.routes.js'
 import { accountRouter } from './routes/account.routes.js'
 import { betsRouter } from './routes/bets.routes.js'
 import { contentRouter } from './routes/content.routes.js'
+import { spinRouter } from './routes/spin.routes.js'
 import { oddsSyncService } from './services/oddsSync.service.js'
 
 const app = express()
@@ -47,6 +48,7 @@ app.get('/health', (_req, res) => {
 app.use('/api/v1/auth', authRouter)
 app.use('/api/v1/account', accountRouter)
 app.use('/api/v1/bets', betsRouter)
+app.use('/api/v1/spin', spinRouter)
 app.use('/api/v1', contentRouter)
 
 app.listen(env.port, () => {
