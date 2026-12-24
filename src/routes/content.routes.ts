@@ -7,8 +7,14 @@ import {
   calculateDoubleChanceOdds,
   oddsSyncService,
 } from '../services/oddsSync.service.js'
+import { responseCache } from '../services/responseCache.service.js'
 
 export const contentRouter = Router()
+
+const SPORT_FRESH_TTL_MS = 20_000
+const SPORT_STALE_TTL_MS = 120_000
+const LOBBY_FRESH_TTL_MS = 5 * 60_000
+const LOBBY_STALE_TTL_MS = 30 * 60_000
 
 function buildSyncMeta() {
   const status = oddsSyncService.getStatus()
@@ -50,100 +56,115 @@ async function fetchHeroOffers() {
   }))
 }
 
+async function computeHomePayload() {
+  const [heroOffers, matchesRes, categoriesRes, promosRes] = await Promise.all([
+    fetchHeroOffers(),
+    supabaseAdmin
+      .from('sport_matches')
+      .select('*')
+      .eq('is_featured_home', true)
+      .order('sort_order', { ascending: true }),
+    supabaseAdmin
+      .from('lobby_categories')
+      .select('*')
+      .eq('scope', 'home_game')
+      .order('sort_order', { ascending: true }),
+    supabaseAdmin
+      .from('promotions')
+      .select('*')
+      .eq('scope', 'home')
+      .order('sort_order', { ascending: true }),
+  ])
+
+  if (matchesRes.error) throw new Error(matchesRes.error.message)
+  if (categoriesRes.error) throw new Error(categoriesRes.error.message)
+  if (promosRes.error) throw new Error(promosRes.error.message)
+
+  const activeFeatured = (matchesRes.data ?? []).filter(
+    (m) => m.completed !== true
+  )
+
+  return {
+    heroOffers,
+    featuredMatches: activeFeatured.map((m) => {
+      const hasDraw = m.odds_x !== null && m.odds_x !== undefined
+      const outcomes = [
+        { outcome: '1', odds: Number(m.odds_1) },
+        ...(hasDraw ? [{ outcome: 'X', odds: Number(m.odds_x) }] : []),
+        { outcome: '2', odds: Number(m.odds_2) },
+      ]
+      return {
+        id: m.id,
+        homeTeam: m.home_team,
+        awayTeam: m.away_team,
+        kickoffLabel: m.kickoff_label,
+        isLive: m.is_live,
+        liveMinute: m.live_minute ?? undefined,
+        marketLabel: hasDraw ? '1X2, full time' : 'Winner (1-2)',
+        outcomes,
+      }
+    }),
+    gameCategories: (categoriesRes.data ?? []).map((c) => {
+      let resolvedPath = c.path ?? '/casino'
+      if (resolvedPath === '/quick-games') {
+        resolvedPath = c.slug === 'lite-games' ? '/lite-games' : '/instant-games'
+      } else if (resolvedPath.startsWith('/casino/')) {
+        resolvedPath = resolvedPath.replace(/^\/casino\//, '/')
+      }
+      return {
+        id: c.slug,
+        title: c.title,
+        countLabel: c.count_label,
+        path: resolvedPath,
+        imageUrl: c.image_key,
+        isNew: c.is_new,
+      }
+    }),
+    promotions: (promosRes.data ?? []).map((p) => ({
+      id: p.id,
+      title: p.title_highlight,
+      description: p.description,
+      ctaLabel: p.cta_label,
+      ctaPath: p.cta_path,
+      imageUrl: p.image_key,
+    })),
+    appBanner: {
+      title: 'Bet faster with the app',
+      description:
+        'Light on data, quick on slow networks. Live scores and alerts when your match kicks off.',
+      ctaLabel: 'Download for Android',
+      downloadUrl: '#download-android',
+      imageUrl: 'appBanner',
+    },
+    paymentMethods: ['Bank transfer', 'USSD', 'Debit card', 'Opay', 'Paga'],
+  }
+}
+
 contentRouter.get('/home', async (_req, res) => {
-  oddsSyncService.maybeTriggerLazySync()
   try {
-    const [heroOffers, matchesRes, categoriesRes, promosRes] = await Promise.all([
-      fetchHeroOffers(),
-      supabaseAdmin
-        .from('sport_matches')
-        .select('*')
-        .eq('is_featured_home', true)
-        .order('sort_order', { ascending: true }),
-      supabaseAdmin
-        .from('lobby_categories')
-        .select('*')
-        .eq('scope', 'home_game')
-        .order('sort_order', { ascending: true }),
-      supabaseAdmin
-        .from('promotions')
-        .select('*')
-        .eq('scope', 'home')
-        .order('sort_order', { ascending: true }),
-    ])
-
-    if (matchesRes.error) throw new Error(matchesRes.error.message)
-    if (categoriesRes.error) throw new Error(categoriesRes.error.message)
-    if (promosRes.error) throw new Error(promosRes.error.message)
-
-    const activeFeatured = (matchesRes.data ?? []).filter(
-      (m) => m.completed !== true
+    const base = await responseCache.getOrCompute(
+      'home',
+      SPORT_FRESH_TTL_MS,
+      SPORT_STALE_TTL_MS,
+      computeHomePayload
     )
-
+    res.setHeader(
+      'Cache-Control',
+      'public, max-age=15, stale-while-revalidate=60'
+    )
     res.json({
-      heroOffers,
-      featuredMatches: activeFeatured.map((m) => {
-        const hasDraw = m.odds_x !== null && m.odds_x !== undefined
-        const outcomes = [
-          { outcome: '1', odds: Number(m.odds_1) },
-          ...(hasDraw ? [{ outcome: 'X', odds: Number(m.odds_x) }] : []),
-          { outcome: '2', odds: Number(m.odds_2) },
-        ]
-        return {
-          id: m.id,
-          homeTeam: m.home_team,
-          awayTeam: m.away_team,
-          kickoffLabel: m.kickoff_label,
-          isLive: m.is_live,
-          liveMinute: m.live_minute ?? undefined,
-          marketLabel: hasDraw ? '1X2, full time' : 'Winner (1-2)',
-          outcomes,
-        }
-      }),
-      gameCategories: (categoriesRes.data ?? []).map((c) => {
-        let resolvedPath = c.path ?? '/casino'
-        if (resolvedPath === '/quick-games') {
-          resolvedPath = c.slug === 'lite-games' ? '/lite-games' : '/instant-games'
-        } else if (resolvedPath.startsWith('/casino/')) {
-          resolvedPath = resolvedPath.replace(/^\/casino\//, '/')
-        }
-        return {
-          id: c.slug,
-          title: c.title,
-          countLabel: c.count_label,
-          path: resolvedPath,
-          imageUrl: c.image_key,
-          isNew: c.is_new,
-        }
-      }),
-      promotions: (promosRes.data ?? []).map((p) => ({
-        id: p.id,
-        title: p.title_highlight,
-        description: p.description,
-        ctaLabel: p.cta_label,
-        ctaPath: p.cta_path,
-        imageUrl: p.image_key,
-      })),
-      appBanner: {
-        title: 'Bet faster with the app',
-        description:
-          'Light on data, quick on slow networks. Live scores and alerts when your match kicks off.',
-        ctaLabel: 'Download for Android',
-        downloadUrl: '#download-android',
-        imageUrl: 'appBanner',
-      },
-      paymentMethods: ['Bank transfer', 'USSD', 'Debit card', 'Opay', 'Paga'],
+      ...base,
       syncMeta: buildSyncMeta(),
     })
+    // Trigger lazy odds check AFTER sending the HTTP response so it never slows down the reader
+    setImmediate(() => oddsSyncService.maybeTriggerLazySync())
   } catch (err) {
     res.status(500).json({ error: (err as Error).message })
   }
 })
 
-contentRouter.get('/sport', async (_req, res) => {
-  oddsSyncService.maybeTriggerLazySync()
-  try {
-    const [promosRes, recBetsRes, recLegsRes, catsRes, leaguesRes, matchesRes, winnersRes] =
+async function computeSportPayload() {
+  const [promosRes, recBetsRes, recLegsRes, catsRes, leaguesRes, matchesRes, winnersRes] =
       await Promise.all([
         supabaseAdmin
           .from('promotions')
@@ -270,56 +291,74 @@ contentRouter.get('/sport', async (_req, res) => {
         }),
       }))
 
+  return {
+    promoCards: (promosRes.data ?? []).map((p) => ({
+      id: p.id,
+      titleHighlight: p.title_highlight,
+      titleRest: p.title_rest ?? undefined,
+      subtitle: p.description,
+      ctaLabel: p.cta_label,
+      ctaPath: p.cta_path,
+      imageUrl: p.image_key,
+    })),
+    quickLinks: [
+      { id: 'ql-recommended', label: 'Recommended bets', icon: 'quick-recommended', targetId: 'recommended' },
+      { id: 'ql-leagues', label: 'Top leagues', icon: 'quick-top-leagues', targetId: 'top-leagues' },
+      { id: 'ql-live', label: 'Live matches', icon: 'quick-live-matches', targetId: 'matches' },
+      { id: 'ql-winners', label: 'Recent big winners', icon: 'quick-winners', targetId: 'winners' },
+    ],
+    recommendedBets: (recBetsRes.data ?? []).map((b) => ({
+      id: b.id,
+      totalOdds: Number(b.total_odds),
+      boostLabel: b.boost_label,
+      code: b.code,
+      legs: (legsByBet.get(b.id) ?? []).map((leg) => ({
+        matchId: leg.match_id,
+        pickLabel: leg.pick_label,
+        matchLabel: leg.match_label,
+        outcome: leg.outcome,
+        odds: Number(leg.odds),
+      })),
+    })),
+    sportCategories: (catsRes.data ?? []).map((c) => {
+      const computedLive = liveCountBySport.get(c.id)
+      return {
+        id: c.id,
+        label: c.label,
+        icon: c.icon,
+        liveCount:
+          computedLive && computedLive > 0 ? computedLive : undefined,
+      }
+    }),
+    topLeagues,
+    leagues,
+    recentWinners: (winnersRes.data ?? []).map((w) => ({
+      id: w.id,
+      amount: w.amount,
+      userMask: w.user_mask,
+      betType: w.bet_type ?? '',
+    })),
+    tierPresets: Object.values(ODDS_TIER_PRESETS),
+  }
+}
+
+contentRouter.get('/sport', async (_req, res) => {
+  try {
+    const base = await responseCache.getOrCompute(
+      'sport',
+      SPORT_FRESH_TTL_MS,
+      SPORT_STALE_TTL_MS,
+      computeSportPayload
+    )
+    res.setHeader(
+      'Cache-Control',
+      'public, max-age=15, stale-while-revalidate=60'
+    )
     res.json({
-      promoCards: (promosRes.data ?? []).map((p) => ({
-        id: p.id,
-        titleHighlight: p.title_highlight,
-        titleRest: p.title_rest ?? undefined,
-        subtitle: p.description,
-        ctaLabel: p.cta_label,
-        ctaPath: p.cta_path,
-        imageUrl: p.image_key,
-      })),
-      quickLinks: [
-        { id: 'ql-recommended', label: 'Recommended bets', icon: 'quick-recommended', targetId: 'recommended' },
-        { id: 'ql-leagues', label: 'Top leagues', icon: 'quick-top-leagues', targetId: 'top-leagues' },
-        { id: 'ql-live', label: 'Live matches', icon: 'quick-live-matches', targetId: 'matches' },
-        { id: 'ql-winners', label: 'Recent big winners', icon: 'quick-winners', targetId: 'winners' },
-      ],
-      recommendedBets: (recBetsRes.data ?? []).map((b) => ({
-        id: b.id,
-        totalOdds: Number(b.total_odds),
-        boostLabel: b.boost_label,
-        code: b.code,
-        legs: (legsByBet.get(b.id) ?? []).map((leg) => ({
-          matchId: leg.match_id,
-          pickLabel: leg.pick_label,
-          matchLabel: leg.match_label,
-          outcome: leg.outcome,
-          odds: Number(leg.odds),
-        })),
-      })),
-      sportCategories: (catsRes.data ?? []).map((c) => {
-        const computedLive = liveCountBySport.get(c.id)
-        return {
-          id: c.id,
-          label: c.label,
-          icon: c.icon,
-          liveCount:
-            computedLive && computedLive > 0 ? computedLive : undefined,
-        }
-      }),
-      topLeagues,
-      leagues,
-      recentWinners: (winnersRes.data ?? []).map((w) => ({
-        id: w.id,
-        amount: w.amount,
-        userMask: w.user_mask,
-        betType: w.bet_type ?? '',
-      })),
+      ...base,
       syncMeta: buildSyncMeta(),
-      tierPresets: Object.values(ODDS_TIER_PRESETS),
     })
+    setImmediate(() => oddsSyncService.maybeTriggerLazySync())
   } catch (err) {
     res.status(500).json({ error: (err as Error).message })
   }
@@ -529,7 +568,17 @@ async function buildLobbyResponse(scope: 'casino' | 'virtuals') {
 
 contentRouter.get('/casino', async (_req, res) => {
   try {
-    res.json(await buildLobbyResponse('casino'))
+    const payload = await responseCache.getOrCompute(
+      'casino',
+      LOBBY_FRESH_TTL_MS,
+      LOBBY_STALE_TTL_MS,
+      () => buildLobbyResponse('casino')
+    )
+    res.setHeader(
+      'Cache-Control',
+      'public, max-age=60, stale-while-revalidate=300'
+    )
+    res.json(payload)
   } catch (err) {
     res.status(500).json({ error: (err as Error).message })
   }
@@ -537,57 +586,118 @@ contentRouter.get('/casino', async (_req, res) => {
 
 contentRouter.get('/virtuals', async (_req, res) => {
   try {
-    res.json(await buildLobbyResponse('virtuals'))
+    const payload = await responseCache.getOrCompute(
+      'virtuals',
+      LOBBY_FRESH_TTL_MS,
+      LOBBY_STALE_TTL_MS,
+      () => buildLobbyResponse('virtuals')
+    )
+    res.setHeader(
+      'Cache-Control',
+      'public, max-age=60, stale-while-revalidate=300'
+    )
+    res.json(payload)
   } catch (err) {
     res.status(500).json({ error: (err as Error).message })
   }
 })
+
+async function computePromotionsPayload() {
+  const [sportRes, casinoRes] = await Promise.all([
+    supabaseAdmin
+      .from('promotions')
+      .select('*')
+      .eq('scope', 'sport')
+      .order('sort_order', { ascending: true }),
+    supabaseAdmin
+      .from('promotions')
+      .select('*')
+      .eq('scope', 'casino')
+      .order('sort_order', { ascending: true }),
+  ])
+
+  if (sportRes.error) throw new Error(sportRes.error.message)
+  if (casinoRes.error) throw new Error(casinoRes.error.message)
+
+  const mapPromo = (p: NonNullable<typeof sportRes.data>[number]) => ({
+    id: p.id,
+    category: p.scope as 'sport' | 'casino',
+    tags: p.tags ?? [],
+    badge: p.badge ?? '',
+    titleHighlight: p.title_highlight,
+    titleRest: p.title_rest ?? '',
+    description: p.description,
+    ctaLabel: p.cta_label,
+    ctaPath: p.cta_path,
+    imageUrl: p.image_key,
+  })
+
+  return {
+    filters: [
+      { id: 'all', label: 'All', icon: 'promo-all' },
+      { id: 'new', label: 'New', icon: 'promo-new' },
+      { id: 'sport', label: 'Sport', icon: 'promo-sport' },
+      { id: 'casino', label: 'Casino', icon: 'promo-casino' },
+      { id: 'features', label: 'Features', icon: 'promo-features' },
+    ],
+    sportPromotions: (sportRes.data ?? []).map(mapPromo),
+    casinoPromotions: (casinoRes.data ?? []).map(mapPromo),
+    disclaimer:
+      '18+. All promotions are subject to terms and conditions. Offers shown are placeholders.',
+  }
+}
 
 contentRouter.get('/promotions', async (_req, res) => {
   try {
-    const [sportRes, casinoRes] = await Promise.all([
-      supabaseAdmin
-        .from('promotions')
-        .select('*')
-        .eq('scope', 'sport')
-        .order('sort_order', { ascending: true }),
-      supabaseAdmin
-        .from('promotions')
-        .select('*')
-        .eq('scope', 'casino')
-        .order('sort_order', { ascending: true }),
-    ])
-
-    if (sportRes.error) throw new Error(sportRes.error.message)
-    if (casinoRes.error) throw new Error(casinoRes.error.message)
-
-    const mapPromo = (p: NonNullable<typeof sportRes.data>[number]) => ({
-      id: p.id,
-      category: p.scope as 'sport' | 'casino',
-      tags: p.tags ?? [],
-      badge: p.badge ?? '',
-      titleHighlight: p.title_highlight,
-      titleRest: p.title_rest ?? '',
-      description: p.description,
-      ctaLabel: p.cta_label,
-      ctaPath: p.cta_path,
-      imageUrl: p.image_key,
-    })
-
-    res.json({
-      filters: [
-        { id: 'all', label: 'All', icon: 'promo-all' },
-        { id: 'new', label: 'New', icon: 'promo-new' },
-        { id: 'sport', label: 'Sport', icon: 'promo-sport' },
-        { id: 'casino', label: 'Casino', icon: 'promo-casino' },
-        { id: 'features', label: 'Features', icon: 'promo-features' },
-      ],
-      sportPromotions: (sportRes.data ?? []).map(mapPromo),
-      casinoPromotions: (casinoRes.data ?? []).map(mapPromo),
-      disclaimer:
-        '18+. All promotions are subject to terms and conditions. Offers shown are placeholders.',
-    })
+    const payload = await responseCache.getOrCompute(
+      'promotions',
+      LOBBY_FRESH_TTL_MS,
+      LOBBY_STALE_TTL_MS,
+      computePromotionsPayload
+    )
+    res.setHeader(
+      'Cache-Control',
+      'public, max-age=60, stale-while-revalidate=300'
+    )
+    res.json(payload)
   } catch (err) {
     res.status(500).json({ error: (err as Error).message })
   }
 })
+
+/**
+ * Warms up public content cache on server boot so even the very first visitor gets <2ms response times.
+ */
+export async function warmupContentCache(): Promise<void> {
+  try {
+    await Promise.all([
+      responseCache.getOrCompute(
+        'home',
+        SPORT_FRESH_TTL_MS,
+        SPORT_STALE_TTL_MS,
+        computeHomePayload
+      ),
+      responseCache.getOrCompute(
+        'sport',
+        SPORT_FRESH_TTL_MS,
+        SPORT_STALE_TTL_MS,
+        computeSportPayload
+      ),
+      responseCache.getOrCompute(
+        'casino',
+        LOBBY_FRESH_TTL_MS,
+        LOBBY_STALE_TTL_MS,
+        () => buildLobbyResponse('casino')
+      ),
+      responseCache.getOrCompute(
+        'promotions',
+        LOBBY_FRESH_TTL_MS,
+        LOBBY_STALE_TTL_MS,
+        computePromotionsPayload
+      ),
+    ])
+    console.log('[Cache] Public content endpoints warmed up in RAM')
+  } catch (err) {
+    console.warn('[Cache] Initial warmup warning:', (err as Error).message)
+  }
+}

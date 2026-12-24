@@ -4,7 +4,7 @@ import { env } from './config/env.js'
 import { authRouter } from './routes/auth.routes.js'
 import { accountRouter } from './routes/account.routes.js'
 import { betsRouter } from './routes/bets.routes.js'
-import { contentRouter } from './routes/content.routes.js'
+import { contentRouter, warmupContentCache } from './routes/content.routes.js'
 import { spinRouter } from './routes/spin.routes.js'
 import { oddsSyncService } from './services/oddsSync.service.js'
 
@@ -53,5 +53,6 @@ app.use('/api/v1', contentRouter)
 
 app.listen(env.port, () => {
   console.log(`Kickline server listening on http://localhost:${env.port}`)
+  void warmupContentCache()
   void oddsSyncService.init()
 })

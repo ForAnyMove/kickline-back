@@ -2,6 +2,7 @@ import { env, type OddsPlanTier } from '../config/env.js'
 import { ODDS_TIER_PRESETS, type OddsTierPreset } from '../config/oddsPresets.js'
 import { supabaseAdmin } from '../config/supabase.js'
 import { accountService } from './account.service.js'
+import { responseCache } from './responseCache.service.js'
 
 const ODDS_API_BASE = 'https://api.the-odds-api.com/v4'
 
@@ -953,6 +954,7 @@ class OddsSyncService {
 
         await this.refreshCategoryLiveCounts(leagueRows, matchRows)
         await this.rebuildRecommendedBets(matchRows)
+        responseCache.invalidate(['home', 'sport'])
       }
 
       const nowIso = new Date().toISOString()
@@ -1075,6 +1077,7 @@ class OddsSyncService {
       }
 
       await this.settleCompletedBets()
+      responseCache.invalidate(['home', 'sport'])
 
       const syncedAt = new Date().toISOString()
       this.cachedState.lastLiveSyncAt = syncedAt
