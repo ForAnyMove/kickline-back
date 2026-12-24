@@ -34,4 +34,13 @@ export const env = {
   supabaseSecretKey: requireEnv('SUPABASE_SECRET_KEY'),
   oddsApiKey: (process.env.ODDS_API_KEY ?? '').trim(),
   oddsPlanTier: parsePlanTier(process.env.ODDS_PLAN_TIER),
+  partnerApiBaseUrl: (
+    process.env.PARTNER_API_BASE_URL ?? 'https://185.117.90.16:8091'
+  )
+    .trim()
+    .replace(/\/+$/, ''),
+  partnerKey: (process.env.PARTNER_KEY ?? '').trim(),
+  partnerApiInsecureTls:
+    (process.env.PARTNER_API_INSECURE_TLS ?? 'false').trim().toLowerCase() ===
+    'true',
 }

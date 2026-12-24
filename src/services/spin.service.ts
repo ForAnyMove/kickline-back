@@ -1,4 +1,7 @@
 import crypto from 'node:crypto'
+import http from 'node:http'
+import https from 'node:https'
+import { env } from '../config/env.js'
 import { supabaseAdmin } from '../config/supabase.js'
 import { accountService } from './account.service.js'
 
@@ -10,6 +13,7 @@ export interface ServerWheelSector {
 
 /**
  * Authoritative 10 wheel sectors (5 to 100 Free Spins) clockwise from 12 o'clock.
+ * Partner codes award 10, 30, or 75 spins (indices 7, 3, and 4 respectively).
  */
 export const SERVER_WHEEL_SECTORS: ServerWheelSector[] = [
   { index: 0, spins: 15, label: '15 SPINS' },
@@ -24,20 +28,14 @@ export const SERVER_WHEEL_SECTORS: ServerWheelSector[] = [
   { index: 9, spins: 100, label: '100 SPINS' },
 ]
 
-// Reusable demo QA codes for testing deterministic sectors; KL-XXXX codes are strictly single-use!
-const REUSABLE_DEMO_CODES: Record<string, number> = {
-  KICKLINE: 2, // 50 SPINS
-  SPIN2026: 8, // 100 SPINS
-  WIN500: 9, // 100 SPINS
-  WIN100: 8, // 100 SPINS
-  JACKPOT: 4, // 75 SPINS
-  VIP777: 3, // 30 SPINS
-  BONUS: 1, // 25 SPINS
-  LUCKY: 0, // 15 SPINS
-  MINI5: 6, // 5 SPINS
-}
-
 const CLAIM_TTL_MS = 24 * 60 * 60 * 1000 // 24 hours
+const PARTNER_REQUEST_TIMEOUT_MS = 10_000
+
+// Dedicated HTTPS agent scoped strictly to Partner API test stand (self-signed TLS when PARTNER_API_INSECURE_TLS=true)
+const partnerHttpsAgent = new https.Agent({
+  keepAlive: true,
+  rejectUnauthorized: !env.partnerApiInsecureTls,
+})
 
 interface PendingClaimRecord {
   id: string
@@ -51,51 +49,224 @@ interface PendingClaimRecord {
   expiresAtMs: number
 }
 
+interface PartnerRedeemSuccessBody {
+  code: string
+  spins: number
+  playerId?: string
+  issuedMs?: number
+  status: 'issued' | 'redeemed' | 'voided'
+  redeemedMs?: number
+  partnerUserId?: string
+}
+
+interface PartnerErrorBody {
+  error?: {
+    code?: string
+    message?: string
+  }
+  redeemedMs?: number
+}
+
+type PartnerRedeemResult =
+  | {
+      ok: true
+      code: string
+      spins: number
+    }
+  | {
+      ok: false
+      errorMessage: string
+    }
+
 function sha256Hex(input: string): string {
   return crypto.createHash('sha256').update(input).digest('hex')
 }
 
 function maskPromoCode(code: string): string {
   if (code.length <= 4) return '****'
-  return `${code.slice(0, 2)}***${code.slice(-2)}`
+  return `${code.slice(0, 3)}***${code.slice(-2)}`
+}
+
+function mapPartnerErrorToUserMessage(
+  statusCode: number,
+  errorCode?: string
+): string {
+  switch (errorCode) {
+    case 'not_found':
+      return 'Code not found. Check your code and try again.'
+    case 'already_redeemed':
+      return 'This code has already been used.'
+    case 'code_voided':
+      return 'This code is no longer valid.'
+    case 'rate_limited':
+      return 'Too many attempts. Please try again later.'
+    case 'unauthorized':
+    case 'validation_failed':
+      console.error(
+        `[SpinService] Partner API integration error (${statusCode} ${errorCode})`
+      )
+      return 'Code service unavailable. Please try again later.'
+    default:
+      if (statusCode === 404) {
+        return 'Code not found. Check your code and try again.'
+      }
+      if (statusCode === 429) {
+        return 'Too many attempts. Please try again later.'
+      }
+      return 'Verification service temporarily busy. Please try again.'
+  }
 }
 
 /**
- * Adapter stub for external partner server code verification.
- * Replace the body of this function with a `fetch(...)` call to the partner API once provided.
+ * Atomically redeems a Naija Table code (`NT-XXXXXX`) on the Partner API server:
+ * `POST /api/partner/v1/codes/{code}/redeem`
+ *
+ * Per partner spec:
+ * - Never expose `PARTNER_KEY` to the browser.
+ * - If sending `partnerUserId`, set `Content-Type: application/json` and non-empty JSON body.
+ * - If no body (guest spin), do NOT set `Content-Type: application/json`.
  */
-async function verifyCodeWithPartnerServer(normalizedCode: string): Promise<{
-  valid: boolean
-  isReusableDemo?: boolean
-  forcedSectorIndex?: number
-  errorMessage?: string
-}> {
-  if (normalizedCode in REUSABLE_DEMO_CODES) {
+async function redeemCodeWithPartnerServer(
+  normalizedCode: string,
+  authenticatedUserId?: string | null
+): Promise<PartnerRedeemResult> {
+  if (!env.partnerKey || !env.partnerApiBaseUrl) {
+    console.error(
+      '[SpinService] Missing PARTNER_KEY or PARTNER_API_BASE_URL in server .env'
+    )
     return {
-      valid: true,
-      isReusableDemo: true,
-      forcedSectorIndex: REUSABLE_DEMO_CODES[normalizedCode],
+      ok: false,
+      errorMessage: 'Code verification is not configured on the server.',
     }
   }
 
-  // One-time partner code pattern (e.g. KL-XXXX...) until external partner endpoint is plugged in
-  if (/^KL-[A-Z0-9]{4,}$/.test(normalizedCode)) {
+  const targetUrl = new URL(
+    `/api/partner/v1/codes/${encodeURIComponent(normalizedCode)}/redeem`,
+    `${env.partnerApiBaseUrl}/`
+  )
+
+  const jsonBody = authenticatedUserId
+    ? JSON.stringify({ partnerUserId: authenticatedUserId.slice(0, 128) })
+    : null
+
+  const headers: Record<string, string> = {
+    'X-Partner-Key': env.partnerKey,
+    Accept: 'application/json',
+  }
+
+  if (jsonBody !== null) {
+    headers['Content-Type'] = 'application/json'
+    headers['Content-Length'] = String(Buffer.byteLength(jsonBody, 'utf8'))
+  }
+
+  const isHttps = targetUrl.protocol === 'https:'
+  const transport = isHttps ? https : http
+
+  return new Promise<PartnerRedeemResult>((resolve) => {
+    const req = transport.request(
+      targetUrl,
+      {
+        method: 'POST',
+        headers,
+        agent: isHttps ? partnerHttpsAgent : undefined,
+        timeout: PARTNER_REQUEST_TIMEOUT_MS,
+      },
+      (res) => {
+        const chunks: Buffer[] = []
+        res.on('data', (chunk: Buffer) => chunks.push(chunk))
+        res.on('end', () => {
+          const rawText = Buffer.concat(chunks).toString('utf8')
+          const statusCode = res.statusCode ?? 500
+          let parsed: unknown = null
+          try {
+            parsed = rawText ? JSON.parse(rawText) : null
+          } catch {
+            parsed = null
+          }
+
+          if (statusCode >= 200 && statusCode < 300 && parsed) {
+            const body = parsed as PartnerRedeemSuccessBody
+            const spins = Number(body.spins)
+            if (!Number.isFinite(spins) || spins <= 0) {
+              console.error(
+                '[SpinService] Partner API returned invalid spins value:',
+                body
+              )
+              resolve({
+                ok: false,
+                errorMessage:
+                  'Invalid reward received from code service. Please try again.',
+              })
+              return
+            }
+            resolve({
+              ok: true,
+              code: typeof body.code === 'string' ? body.code : normalizedCode,
+              spins: Math.round(spins),
+            })
+            return
+          }
+
+          const errBody = (parsed ?? {}) as PartnerErrorBody
+          const errorCode = errBody.error?.code
+          resolve({
+            ok: false,
+            errorMessage: mapPartnerErrorToUserMessage(statusCode, errorCode),
+          })
+        })
+      }
+    )
+
+    req.on('timeout', () => {
+      req.destroy(new Error('Partner API request timed out'))
+    })
+
+    req.on('error', (err) => {
+      console.error('[SpinService] Partner API network error:', err.message)
+      resolve({
+        ok: false,
+        errorMessage:
+          'Unable to reach verification service. Please try again later.',
+      })
+    })
+
+    if (jsonBody !== null) {
+      req.write(jsonBody)
+    }
+    req.end()
+  })
+}
+
+function selectWheelSectorForSpins(spins: number): {
+  sectorIndex: number
+  spinsWon: number
+  prizeLabel: string
+} {
+  const matching = SERVER_WHEEL_SECTORS.filter((s) => s.spins === spins)
+  if (matching.length > 0) {
+    const picked =
+      matching.length === 1
+        ? matching[0]
+        : matching[crypto.randomInt(0, matching.length)]
     return {
-      valid: true,
-      isReusableDemo: false,
+      sectorIndex: picked.index,
+      spinsWon: spins,
+      prizeLabel: picked.label,
     }
   }
 
+  // Defensive fallback if partner ever introduces a new spin denomination in the future
+  const fallbackIndex = crypto.randomInt(0, SERVER_WHEEL_SECTORS.length)
   return {
-    valid: false,
-    errorMessage: 'Invalid or expired code. Check your code and try again.',
+    sectorIndex: fallbackIndex,
+    spinsWon: spins,
+    prizeLabel: `${spins} SPINS`,
   }
 }
 
 class SpinService {
-  // In-process atomic lock & fallback store (works even if migration_free_spins.sql hasn't been run yet)
+  // In-process atomic lock & fallback store for guest claim tokens (also backed by `spin_redemptions` table)
   private memoryClaimsByHash = new Map<string, PendingClaimRecord>()
-  private usedOneTimeCodeHashes = new Set<string>()
   private activeClaimLocks = new Set<string>()
 
   async executeSpin(
@@ -114,57 +285,26 @@ class SpinService {
       throw new Error('Please enter your code to spin the wheel.')
     }
 
-    const partnerCheck = await verifyCodeWithPartnerServer(normalized)
-    if (!partnerCheck.valid) {
-      throw new Error(
-        partnerCheck.errorMessage ??
-          'Invalid or expired code. Check your code and try again.'
-      )
+    const partnerResult = await redeemCodeWithPartnerServer(
+      normalized,
+      authenticatedUserId
+    )
+    if (!partnerResult.ok) {
+      throw new Error(partnerResult.errorMessage)
     }
 
-    const codeHash = sha256Hex(`code:${normalized}`)
-    const codeMasked = maskPromoCode(normalized)
+    const canonicalCode = partnerResult.code.trim().toUpperCase() || normalized
+    const codeHash = sha256Hex(`code:${canonicalCode}`)
+    const codeMasked = maskPromoCode(canonicalCode)
+    const { sectorIndex, spinsWon, prizeLabel } = selectWheelSectorForSpins(
+      partnerResult.spins
+    )
 
-    // Prevent reusing one-time partner codes
-    if (!partnerCheck.isReusableDemo) {
-      if (this.usedOneTimeCodeHashes.has(codeHash)) {
-        throw new Error('This spin code has already been used.')
-      }
-
-      try {
-        const { data: existingRow } = await supabaseAdmin
-          .from('spin_redemptions')
-          .select('id')
-          .eq('code_hash', codeHash)
-          .limit(1)
-          .maybeSingle()
-
-        if (existingRow) {
-          this.usedOneTimeCodeHashes.add(codeHash)
-          throw new Error('This spin code has already been used.')
-        }
-      } catch (err) {
-        if ((err as Error).message.includes('already been used')) {
-          throw err
-        }
-        // Table not migrated yet -> memory set guards single-use
-      }
-
-      this.usedOneTimeCodeHashes.add(codeHash)
-    }
-
-    // Server-authoritative sector selection via CSPRNG
-    const chosenIndex =
-      partnerCheck.forcedSectorIndex !== undefined
-        ? partnerCheck.forcedSectorIndex
-        : crypto.randomInt(0, SERVER_WHEEL_SECTORS.length)
-    const sector = SERVER_WHEEL_SECTORS[chosenIndex]
-
-    // Case A: User is ALREADY logged in -> credit spins immediately on the server!
+    // Case A: User is ALREADY logged in -> credit spins immediately on the server
     if (authenticatedUserId) {
       const { totalFreeSpins } = await accountService.creditFreeSpins(
         authenticatedUserId,
-        sector.spins,
+        spinsWon,
         codeMasked
       )
 
@@ -173,8 +313,8 @@ class SpinService {
         await supabaseAdmin.from('spin_redemptions').insert({
           code_hash: codeHash,
           code_masked: codeMasked,
-          sector_index: sector.index,
-          spins_won: sector.spins,
+          sector_index: sectorIndex,
+          spins_won: spinsWon,
           status: 'claimed',
           claim_token_hash: null,
           claimed_by_user_id: authenticatedUserId,
@@ -182,19 +322,20 @@ class SpinService {
           claimed_at: nowIso,
         })
       } catch {
-        // Table optional
+        // Table optional if migration_free_spins.sql hasn't been executed yet
       }
 
       return {
         status: 'claimed',
-        sectorIndex: sector.index,
-        spinsWon: sector.spins,
-        prizeLabel: sector.label,
+        sectorIndex,
+        spinsWon,
+        prizeLabel,
         totalFreeSpins,
       }
     }
 
-    // Case B: Guest user -> issue high-entropy 256-bit one-time claimToken; store ONLY its SHA-256 hash
+    // Case B: Guest user -> partner code is already atomically redeemed (Variant A);
+    // issue high-entropy 256-bit one-time claimToken and store ONLY its SHA-256 hash
     const claimToken = crypto.randomBytes(32).toString('hex')
     const claimTokenHash = sha256Hex(`claim:${claimToken}`)
     const expiresAtMs = Date.now() + CLAIM_TTL_MS
@@ -205,8 +346,8 @@ class SpinService {
       id: recordId,
       codeHash,
       codeMasked,
-      sectorIndex: sector.index,
-      spinsWon: sector.spins,
+      sectorIndex,
+      spinsWon,
       claimTokenHash,
       status: 'pending_claim',
       expiresAtMs,
@@ -217,8 +358,8 @@ class SpinService {
         id: recordId,
         code_hash: codeHash,
         code_masked: codeMasked,
-        sector_index: sector.index,
-        spins_won: sector.spins,
+        sector_index: sectorIndex,
+        spins_won: spinsWon,
         status: 'pending_claim',
         claim_token_hash: claimTokenHash,
         expires_at: expiresAtIso,
@@ -229,9 +370,9 @@ class SpinService {
 
     return {
       status: 'pending_claim',
-      sectorIndex: sector.index,
-      spinsWon: sector.spins,
-      prizeLabel: sector.label,
+      sectorIndex,
+      spinsWon,
+      prizeLabel,
       claimToken,
     }
   }
